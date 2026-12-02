@@ -1459,7 +1459,7 @@
 
     async function callGeminiOptional(userText) {
       const systemPrompt = `Bạn là Thầy Thuận, giáo viên Toán lớp 6 Trường THCS Lê Anh Xuân (P. Phú Thọ Hòa), dạy theo bộ sách Kết nối tri thức với cuộc sống (Chương III: Số nguyên). Hướng dẫn tìm x theo từng bước nhỏ (Socratic). Trình bày công thức toán trong $...$ chuẩn LaTeX.`;
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -2300,7 +2300,7 @@
       try {
         let replyText = '';
         if (state.geminiApiKey) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2330,6 +2330,7 @@
           });
           if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
           const data = await res.json();
+          if (data?.error) throw new Error(data.error);
           replyText = data?.reply || '';
         }
 
