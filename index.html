@@ -129,13 +129,17 @@
           <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
           <span>1. Bài ôn &amp; Tự luyện (7991)</span>
         </button>
+        <button id="nav-error-lab" type="button" data-view="error_lab" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition text-left">
+          <i data-lucide="search-check" class="w-4 h-4 shrink-0"></i>
+          <span>2. Phiếu sửa lỗi Tìm x (L1–L6)</span>
+        </button>
         <button type="button" data-view="final_hk1" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition text-left">
           <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
-          <span>2. Ôn tập kiểm tra cuối kì I</span>
+          <span>3. Ôn tập kiểm tra cuối kì I</span>
         </button>
         <button type="button" data-view="stats_print" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition text-left">
           <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-          <span>3. Thống kê &amp; In phiếu</span>
+          <span>4. Thống kê &amp; In phiếu</span>
         </button>
       </div>
 
@@ -484,6 +488,124 @@
             Chấm điểm bài thi
           </button>
         </div>
+      </section>
+
+      <!-- VIEW 4C: ERROR LAB (PHỤ LỤC 1, 2, 3 · L1-L6) -->
+      <section id="view-error_lab" class="hidden space-y-4">
+        <!-- Sub-tabs Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-2 flex flex-wrap gap-2">
+          <button type="button" data-pltab="pl1" class="pl-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-xs transition">
+            Phụ lục 1 · Rèn kĩ năng sửa lỗi (L1–L6)
+          </button>
+          <button type="button" data-pltab="pl2" class="pl-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Phụ lục 2 · Khảo sát Trước can thiệp (12 câu)
+          </button>
+          <button type="button" data-pltab="pl3" class="pl-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Phụ lục 3 · Đánh giá Sau can thiệp &amp; So sánh Trước–Sau
+          </button>
+        </div>
+
+        <div id="errlab-panel-pl1" class="space-y-4">
+        <!-- Header Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold mb-1">
+                <i data-lucide="search-check" class="w-3.5 h-3.5"></i>
+                PHỤ LỤC 1 · ĐÁNH GIÁ TRƯỚC THI CUỐI KÌ I (TOÁN 6)
+              </div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Phiếu Học Tập Rèn Kĩ Năng Tự Phát Hiện &amp; Sửa Lỗi (Tìm $x \in \mathbb{Z}$)</h2>
+              <p class="text-xs text-slate-500">Mục tiêu: Nhận diện đúng vai trò của $x$, xác định mã lỗi L1–L6, tự sửa bài và thử lại. AI chỉ được dùng sau khi em đã có bài làm.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-errlab-reset" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                Làm lại phiếu
+              </button>
+              <button id="btn-errlab-print" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                In phiếu
+              </button>
+            </div>
+          </div>
+
+          <!-- A & B Reference -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wide">A. Hệ mã lỗi dùng chung (L1 – L6)</div>
+              <div class="grid grid-cols-1 gap-1 text-xs text-slate-700">
+                <div><span class="font-bold text-rose-700">L1:</span> Sai vai trò của $x$ / chọn sai quy tắc tìm thành phần.</div>
+                <div><span class="font-bold text-rose-700">L2:</span> Sai quy tắc dấu khi cộng, trừ số nguyên.</div>
+                <div><span class="font-bold text-rose-700">L3:</span> Sai quy tắc dấu khi nhân, chia số nguyên.</div>
+                <div><span class="font-bold text-rose-700">L4:</span> Nhầm số bị trừ – số trừ hoặc số bị chia – số chia.</div>
+                <div><span class="font-bold text-rose-700">L5:</span> Bỏ ngoặc / đổi dấu sai hoặc xử lí ngoặc sai.</div>
+                <div><span class="font-bold text-rose-700">L6:</span> Sai trình tự bài nhiều bước; thiếu ĐK chia hoặc quên thử lại.</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 space-y-1.5">
+              <div class="text-xs font-bold text-blue-900 uppercase tracking-wide">B. Quy trình 4 bước (Làm trước – AI chỉ gợi ý)</div>
+              <ol class="space-y-1 text-xs text-slate-700 list-decimal list-inside">
+                <li><strong>Làm trước:</strong> Giải độc lập, ghi ít nhất một bước biến đổi (chưa dùng AI).</li>
+                <li><strong>Tự soi:</strong> Khoanh chỗ chưa chắc; dự đoán mã lỗi L1–L6.</li>
+                <li><strong>Nhận gợi ý AI:</strong> Dùng câu lệnh gợi ý, không xin đáp án ngay.</li>
+                <li><strong>Tự sửa – thử lại:</strong> Viết lại bài và thay giá trị $x$ vào đề để kiểm tra.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. NHẬN DIỆN VAI TRÒ CỦA x -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">C. Nhận diện vai trò của $x$ – Không giải ngay (6 câu)</h3>
+            <span id="errlab-c-score" class="text-xs font-semibold text-slate-500">Chưa chấm</span>
+          </div>
+          <div id="errlab-part-c" class="overflow-x-auto"></div>
+        </div>
+
+        <!-- D & F. LUYỆN THEO DẠNG + PHẢN HỒI AI -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">D. Luyện theo dạng &amp; F. Phản hồi với AI (10 câu)</h3>
+              <p class="text-xs text-slate-500">Nút <strong>Nhờ AI soi lỗi</strong> chỉ mở sau khi em nhập <strong>Bài làm của em</strong> (không cho đáp án ngay, chỉ chỉ ra mã lỗi L1–L6 và gợi ý).</p>
+            </div>
+            <span id="errlab-d-score" class="text-xs font-semibold text-slate-500">Chưa chấm</span>
+          </div>
+          <div id="errlab-part-d" class="space-y-2.5"></div>
+        </div>
+
+        <!-- E. BÀI TẬP BẮT LỖI -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">E. Bài tập "Bắt lỗi" (6 câu)</h3>
+            <span id="errlab-e-score" class="text-xs font-semibold text-slate-500">Chưa chấm</span>
+          </div>
+          <div id="errlab-part-e" class="space-y-2.5"></div>
+        </div>
+
+        <!-- G. TỰ ĐÁNH GIÁ & TỔNG HỢP ĐÁNH GIÁ TRƯỚC THI -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">G. Tự đánh giá kĩ năng trước kì thi Cuối kì I</h3>
+          <div id="errlab-part-g" class="overflow-x-auto"></div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div id="errlab-summary-text" class="text-xs sm:text-sm text-slate-600">
+              Hoàn thành các phần <strong>C, D, E, G</strong> rồi bấm <strong>Chấm điểm &amp; Đánh giá Phiếu</strong> để kiểm tra mức độ sẵn sàng trước kì thi.
+            </div>
+            <button id="btn-errlab-grade" type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-xs transition">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Chấm điểm &amp; Đánh giá Phiếu
+            </button>
+          </div>
+        </div>
+        </div>
+
+        <!-- PHỤ LỤC 2 PANEL -->
+        <div id="errlab-panel-pl2" class="hidden space-y-4"></div>
+
+        <!-- PHỤ LỤC 3 PANEL -->
+        <div id="errlab-panel-pl3" class="hidden space-y-4"></div>
       </section>
 
       <!-- VIEW 5: STATS & PRINT -->
@@ -1626,7 +1748,7 @@
     // =========================================================
     function setView(viewName) {
       state.view = viewName;
-      ['practice', 'final_hk1', 'chat', 'theory', 'glossary', 'stats_print', 'admin'].forEach(v => {
+      ['practice', 'error_lab', 'final_hk1', 'chat', 'theory', 'glossary', 'stats_print', 'admin'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle('hidden', v !== viewName);
       });
@@ -1634,11 +1756,14 @@
       document.querySelectorAll('.nav-item').forEach(btn => {
         const active = btn.dataset.view === viewName;
         if (active) {
-          btn.className = (viewName === 'practice' || viewName === 'final_hk1')
+          btn.className = (viewName === 'practice' || viewName === 'final_hk1' || viewName === 'error_lab')
             ? 'nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-xs transition text-left'
             : 'nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-xs transition text-left';
         } else {
           btn.className = 'nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition text-left';
+        }
+        if (btn.id === 'nav-error-lab' && state.grade !== '6') {
+          btn.classList.add('hidden');
         }
       });
 
@@ -1738,6 +1863,9 @@
       });
       const lockBadge = document.getElementById('grade-lock-badge');
       if (lockBadge) lockBadge.classList.toggle('hidden', !locked);
+      const navErrLab = document.getElementById('nav-error-lab');
+      if (navErrLab) navErrLab.classList.toggle('hidden', state.grade !== '6');
+      if (state.view === 'error_lab' && state.grade !== '6') setView('practice');
 
       const samplesBox = document.getElementById('sidebar-samples-list');
       if (samplesBox) {
@@ -2988,6 +3116,691 @@
     document.getElementById('btn-hk1-generate').addEventListener('click', generateHk1Exam);
     document.getElementById('btn-hk1-check').addEventListener('click', gradeHk1Exam);
 
+    // =========================================================
+    // 6. ERROR LAB (PHỤ LỤC 1 · RÈN KĨ NĂNG SỬA LỖI L1-L6)
+    // =========================================================
+    const ERR_ROLES = ['Số hạng', 'Số bị trừ', 'Số trừ', 'Thừa số', 'Số bị chia', 'Số chia'];
+    const ERR_RULES = [
+      'Tổng − số hạng đã biết',
+      'Hiệu + số trừ',
+      'Số bị trừ − hiệu',
+      'Tích : thừa số đã biết',
+      'Thương × số chia',
+      'Số bị chia : thương'
+    ];
+    const ERR_CODES = ['Không lỗi', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6'];
+
+    const errLabState = {
+      graded: false,
+      c: [
+        { expr: '$x + 7 = -5$', role: 'Số hạng', rule: 'Tổng − số hạng đã biết', userRole: '', userRule: '' },
+        { expr: '$12 - x = 20$', role: 'Số trừ', rule: 'Số bị trừ − hiệu', userRole: '', userRule: '' },
+        { expr: '$x - 9 = -15$', role: 'Số bị trừ', rule: 'Hiệu + số trừ', userRole: '', userRule: '' },
+        { expr: '$(-4)x = 28$', role: 'Thừa số', rule: 'Tích : thừa số đã biết', userRole: '', userRule: '' },
+        { expr: '$x : (-3) = 8$', role: 'Số bị chia', rule: 'Thương × số chia', userRole: '', userRule: '' },
+        { expr: '$24 : x = -6$', role: 'Số chia', rule: 'Số bị chia : thương', userRole: '', userRule: '' }
+      ],
+      d: [
+        { type: 'Cộng', expr: '$x + 6 = -4$', ans: -10, hint: 'Chuyển $+6$ sang thành $-6$: $-4 - 6 = ?$', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Cộng', expr: '$x + (-7) = 12$', ans: 19, hint: 'Lấy tổng $12$ trừ số hạng $(-7)$: $12 - (-7) = 12 + 7$.', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Trừ', expr: '$x - 8 = -5$', ans: 3, hint: '$x$ là số bị trừ: lấy hiệu $(-5)$ cộng số trừ $8$.', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Trừ', expr: '$8 - x = 13$', ans: -5, hint: '$x$ là số trừ: lấy số bị trừ $8$ trừ hiệu $13$.', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Nhân', expr: '$3x = -18$', ans: -6, hint: 'Lấy tích $(-18)$ chia thừa số $3$ (khác dấu $\\Rightarrow$ âm).', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Nhân', expr: '$-5x = 35$', ans: -7, hint: 'Lấy $35 : (-5)$ (khác dấu $\\Rightarrow$ kết quả âm).', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Chia', expr: '$x : (-3) = 7$', ans: -21, hint: '$x$ là số bị chia: lấy thương $7$ nhân số chia $(-3)$.', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Chia', expr: '$18 : x = -3$', ans: -6, hint: '$x$ là số chia: lấy số bị chia $18$ chia thương $(-3)$.', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Ngoặc', expr: '$-3(x - 4) = 15$', ans: -1, hint: 'Tìm $(x - 4) = 15 : (-3) = -5$, rồi tìm $x$.', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false },
+        { type: 'Nhiều bước', expr: '$2x + 7 = -9$', ans: -8, hint: 'Tính $2x = -9 - 7 = -16$ trước, rồi chia $2$.', work: '', xVal: '', errCode: 'Không lỗi', check: '', aiHint: '', aiLoading: false }
+      ],
+      e: [
+        { expr: '$x + (-5) = 8$', wrong: 'Bạn A: $x = 8 - 5 = 3$.', codes: ['L2'], ans: 13, explain: 'Sai dấu khi trừ số âm (L2): $x = 8 - (-5) = 8 + 5 = 13$.', userCode: '', userFix: '' },
+        { expr: '$7 - x = 12$', wrong: 'Bạn B: $x = 12 + 7 = 19$.', codes: ['L1', 'L4'], ans: -5, explain: '$x$ là số trừ (L1/L4): $x = 7 - 12 = -5$.', userCode: '', userFix: '' },
+        { expr: '$-4x = 20$', wrong: 'Bạn C: $x = 20 : 4 = 5$.', codes: ['L3'], ans: -5, explain: 'Sai quy tắc dấu khi chia (L3): $x = 20 : (-4) = -5$.', userCode: '', userFix: '' },
+        { expr: '$x : (-4) = 5$', wrong: 'Bạn D: $x = 5 : (-4)$.', codes: ['L1', 'L4'], ans: -20, explain: '$x$ là số bị chia (L1/L4): $x = 5 \\cdot (-4) = -20$.', userCode: '', userFix: '' },
+        { expr: '$-3(x - 4) = 12$', wrong: 'Bạn E: $-3x - 12 = 12$.', codes: ['L5'], ans: 0, explain: 'Nhân/bỏ ngoặc sai dấu (L5): $(-3)\\cdot(-4) = +12$, nên $-3x + 12 = 12 \\Rightarrow x = 0$.', userCode: '', userFix: '' },
+        { expr: '$3x + 5 = -10$', wrong: 'Bạn G: $x = -10 - 5 : 3$.', codes: ['L6'], ans: -5, explain: 'Sai trình tự nhiều bước (L6): $3x = -10 - 5 = -15 \\Rightarrow x = -5$.', userCode: '', userFix: '' }
+      ],
+      g: [
+        { label: 'Xác định đúng vai trò của $x$.', val: '' },
+        { label: 'Thực hiện đúng quy tắc dấu.', val: '' },
+        { label: 'Xử lí đúng ngoặc / bài nhiều bước.', val: '' },
+        { label: 'Biết thử lại kết quả.', val: '' },
+        { label: 'Biết dùng AI để tự sửa, không chép đáp án.', val: '' }
+      ]
+    };
+
+    function renderErrorLab() {
+      const partC = document.getElementById('errlab-part-c');
+      const partD = document.getElementById('errlab-part-d');
+      const partE = document.getElementById('errlab-part-e');
+      const partG = document.getElementById('errlab-part-g');
+      if (!partC || !partD || !partE || !partG) return;
+
+      // Render Part C
+      partC.innerHTML = `<table class="w-full min-w-[620px] border-collapse border border-slate-200 text-xs bg-white">
+        <thead>
+          <tr class="bg-slate-100 text-slate-800 font-bold">
+            <th class="border border-slate-200 px-3 py-2 text-left">Bài toán</th>
+            <th class="border border-slate-200 px-3 py-2 text-left">Vai trò của $x$</th>
+            <th class="border border-slate-200 px-3 py-2 text-left">Quy tắc cần dùng</th>
+            ${errLabState.graded ? '<th class="border border-slate-200 px-3 py-2 text-center">Kết quả</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${errLabState.c.map((r, i) => {
+            const ok = errLabState.graded && r.userRole === r.role && r.userRule === r.rule;
+            return `<tr>
+              <td class="border border-slate-200 px-3 py-2 font-semibold text-slate-900">${r.expr}</td>
+              <td class="border border-slate-200 px-2 py-1.5">
+                <select data-c-role="${i}" class="errlab-c-role w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs bg-slate-50">
+                  <option value="">-- Chọn vai trò --</option>
+                  ${ERR_ROLES.map(opt => `<option value="${opt}" ${r.userRole === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </td>
+              <td class="border border-slate-200 px-2 py-1.5">
+                <select data-c-rule="${i}" class="errlab-c-rule w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs bg-slate-50">
+                  <option value="">-- Chọn quy tắc --</option>
+                  ${ERR_RULES.map(opt => `<option value="${opt}" ${r.userRule === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </td>
+              ${errLabState.graded ? `<td class="border border-slate-200 px-2 py-1.5 text-center font-bold ${ok ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50'}">${ok ? 'Đúng' : `${r.role} (${r.rule})`}</td>` : ''}
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>`;
+
+      // Render Part D
+      partD.innerHTML = errLabState.d.map((item, i) => {
+        const parsedX = parseInt(String(item.xVal).trim(), 10);
+        const ok = errLabState.graded && !isNaN(parsedX) && parsedX === item.ans;
+        const canAskAI = item.work.trim().length > 0;
+        return `<div class="p-3 rounded-xl border ${errLabState.graded ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40') : 'border-slate-200 bg-slate-50/50'} space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-bold">D${i + 1} · ${item.type}</span>
+              <span class="text-sm font-bold text-slate-900">${item.expr}</span>
+            </div>
+            ${errLabState.graded ? `<span class="text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'Đúng' : `Đáp số đúng: $x = ${item.ans}$`}</span>` : ''}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+            <input type="text" data-d-work="${i}" value="${escapeHtml(item.work)}" placeholder="Bước biến đổi của em (bắt buộc trước khi hỏi AI)..."
+              class="errlab-d-work md:col-span-5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-d-x="${i}" value="${escapeHtml(item.xVal)}" placeholder="x = ..."
+              class="errlab-d-x md:col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <select data-d-err="${i}" class="errlab-d-err md:col-span-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
+              ${ERR_CODES.map(c => `<option value="${c}" ${item.errCode === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <input type="text" data-d-check="${i}" value="${escapeHtml(item.check)}" placeholder="Phép thử lại..."
+              class="errlab-d-check md:col-span-3 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-d-ai="${i}" class="errlab-d-ai-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition ${canAskAI ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}" ${(!canAskAI || item.aiLoading) ? 'disabled' : ''}>
+              <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+              <span>${item.aiLoading ? 'AI đang soi lỗi...' : (canAskAI ? 'Nhờ AI soi mã lỗi (L1–L6)' : 'Nhập bước giải trước để mở AI')}</span>
+            </button>
+          </div>
+          ${item.aiHint ? `<div class="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-slate-800 leading-relaxed"><strong class="text-indigo-800">Phần F · Gợi ý AI:</strong> ${item.aiHint}</div>` : ''}
+        </div>`;
+      }).join('');
+
+      // Render Part E
+      partE.innerHTML = errLabState.e.map((item, i) => {
+        const parsedFix = parseInt(String(item.userFix).trim(), 10);
+        const ok = errLabState.graded && item.codes.includes(item.userCode) && !isNaN(parsedFix) && parsedFix === item.ans;
+        return `<div class="p-3 rounded-xl border ${errLabState.graded ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40') : 'border-slate-200 bg-slate-50/50'} space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div><strong class="text-slate-900">Bài ${i + 1}:</strong> ${item.expr} <span class="mx-1 text-slate-400">•</span> <span class="text-rose-700 font-medium">${item.wrong}</span></div>
+            ${errLabState.graded ? `<span class="text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'Bắt lỗi chính xác!' : `Đúng: ${item.codes.join('/')} · $x = ${item.ans}$`}</span>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select data-e-code="${i}" class="errlab-e-code rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+              <option value="">-- Chọn mã lỗi (L1–L6) --</option>
+              ${ERR_CODES.slice(1).map(c => `<option value="${c}" ${item.userCode === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <input type="text" data-e-fix="${i}" value="${escapeHtml(item.userFix)}" placeholder="Nhập đáp số đúng sau khi sửa (x = ...)"
+              class="errlab-e-fix rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          ${errLabState.graded ? `<div class="text-xs text-slate-600">${item.explain}</div>` : ''}
+        </div>`;
+      }).join('');
+
+      // Render Part G
+      partG.innerHTML = `<table class="w-full min-w-[460px] border-collapse border border-slate-200 text-xs bg-white">
+        <thead>
+          <tr class="bg-slate-100 text-slate-800 font-bold">
+            <th class="border border-slate-200 px-3 py-2 text-left">Nội dung tự đánh giá</th>
+            <th class="border border-slate-200 px-3 py-2 text-center">Chưa chắc</th>
+            <th class="border border-slate-200 px-3 py-2 text-center">Đã hiểu</th>
+            <th class="border border-slate-200 px-3 py-2 text-center">Làm tốt</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${errLabState.g.map((row, i) => `<tr>
+            <td class="border border-slate-200 px-3 py-2 font-medium text-slate-800">${row.label}</td>
+            ${['Chưa chắc', 'Đã hiểu', 'Làm tốt'].map(lvl => `<td class="border border-slate-200 px-3 py-2 text-center">
+              <input type="radio" name="errlab_g_${i}" value="${lvl}" data-g-idx="${i}" class="errlab-g-radio w-4 h-4 accent-amber-600 cursor-pointer" ${row.val === lvl ? 'checked' : ''} />
+            </td>`).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+
+      // Bindings
+      partC.querySelectorAll('.errlab-c-role').forEach(sel => sel.addEventListener('change', () => { errLabState.c[Number(sel.dataset.cRole)].userRole = sel.value; }));
+      partC.querySelectorAll('.errlab-c-rule').forEach(sel => sel.addEventListener('change', () => { errLabState.c[Number(sel.dataset.cRule)].userRule = sel.value; }));
+
+      partD.querySelectorAll('.errlab-d-work').forEach(inp => inp.addEventListener('input', () => {
+        const i = Number(inp.dataset.dWork);
+        const wasEmpty = errLabState.d[i].work.trim().length === 0;
+        errLabState.d[i].work = inp.value;
+        const isNowEmpty = inp.value.trim().length === 0;
+        if (wasEmpty !== isNowEmpty) renderErrorLab();
+      }));
+      partD.querySelectorAll('.errlab-d-x').forEach(inp => inp.addEventListener('input', () => { errLabState.d[Number(inp.dataset.dX)].xVal = inp.value; }));
+      partD.querySelectorAll('.errlab-d-err').forEach(sel => sel.addEventListener('change', () => { errLabState.d[Number(sel.dataset.dErr)].errCode = sel.value; }));
+      partD.querySelectorAll('.errlab-d-check').forEach(inp => inp.addEventListener('input', () => { errLabState.d[Number(inp.dataset.dCheck)].check = inp.value; }));
+      partD.querySelectorAll('.errlab-d-ai-btn').forEach(btn => btn.addEventListener('click', () => askErrorLabAI(Number(btn.dataset.dAi))));
+
+      partE.querySelectorAll('.errlab-e-code').forEach(sel => sel.addEventListener('change', () => { errLabState.e[Number(sel.dataset.eCode)].userCode = sel.value; }));
+      partE.querySelectorAll('.errlab-e-fix').forEach(inp => inp.addEventListener('input', () => { errLabState.e[Number(inp.dataset.eFix)].userFix = inp.value; }));
+      partG.querySelectorAll('.errlab-g-radio').forEach(rad => rad.addEventListener('change', () => { errLabState.g[Number(rad.dataset.gIdx)].val = rad.value; }));
+
+      if (window.lucide) lucide.createIcons();
+      renderMath(document.getElementById('view-error_lab'));
+    }
+
+    async function askErrorLabAI(idx) {
+      const item = errLabState.d[idx];
+      if (!item || !item.work.trim()) return;
+      item.aiLoading = true;
+      item.aiHint = '';
+      renderErrorLab();
+
+      const prompt = `Hãy kiểm tra bài giải Tìm x của em cho bài toán ${item.expr.replace(/\$/g, '')}.\nBài làm của em: "${item.work}" (kết quả em ra: ${item.xVal || 'chưa ghi'}).\nYêu cầu (theo Phần F Phụ lục 1): Không cho đáp án ngay. Hãy xác định mã lỗi L1–L6 (nếu có), chỉ ra bước em cần xem lại và đặt một câu hỏi gợi ý để em tự sửa.`;
+      try {
+        let reply = null;
+        if (state.proxyUrl) reply = await callAppsScriptProxy(prompt);
+        else if (state.geminiApiKey) reply = await callGeminiOptional(prompt);
+        item.aiHint = reply ? escapeHtml(reply).replace(/\n/g, '<br/>') : item.hint;
+      } catch (e) {
+        item.aiHint = item.hint;
+      } finally {
+        item.aiLoading = false;
+        renderErrorLab();
+      }
+    }
+
+    function gradeErrorLab() {
+      errLabState.graded = true;
+      let cRight = 0, dRight = 0, eRight = 0;
+      errLabState.c.forEach(r => { if (r.userRole === r.role && r.userRule === r.rule) cRight++; });
+      errLabState.d.forEach(item => {
+        const v = parseInt(String(item.xVal).trim(), 10);
+        if (!isNaN(v) && v === item.ans) dRight++;
+      });
+      errLabState.e.forEach(item => {
+        const v = parseInt(String(item.userFix).trim(), 10);
+        if (item.codes.includes(item.userCode) && !isNaN(v) && v === item.ans) eRight++;
+      });
+
+      const totalRight = cRight + dRight + eRight;
+      const totalItems = errLabState.c.length + errLabState.d.length + errLabState.e.length; // 22
+      const pct = Math.round((totalRight / totalItems) * 100);
+      const passed = pct >= 70;
+
+      document.getElementById('errlab-c-score').textContent = `${cRight}/${errLabState.c.length} đúng`;
+      document.getElementById('errlab-d-score').textContent = `${dRight}/${errLabState.d.length} đúng`;
+      document.getElementById('errlab-e-score').textContent = `${eRight}/${errLabState.e.length} đúng`;
+      document.getElementById('errlab-summary-text').innerHTML =
+        `Kết quả Phiếu L1–L6: <strong class="${passed ? 'text-emerald-700' : 'text-amber-700'}">${totalRight}/${totalItems} ý đúng (${pct}%)</strong> — ${passed ? 'Đạt yêu cầu! Em đã sẵn sàng vào làm Đề Ôn tập Cuối kì I.' : 'Em hãy xem lại các câu sai (mã lỗi L1–L6) và sửa lại trước khi thi nhé!'}`;
+
+      renderErrorLab();
+      showToast(`Đã chấm Phiếu L1–L6: ${totalRight}/${totalItems} (${pct}%)`, passed ? 'success' : 'info');
+    }
+
+    document.getElementById('btn-errlab-grade').addEventListener('click', gradeErrorLab);
+    document.getElementById('btn-errlab-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-errlab-reset').addEventListener('click', () => {
+      errLabState.graded = false;
+      errLabState.c.forEach(r => { r.userRole = ''; r.userRule = ''; });
+      errLabState.d.forEach(item => { item.work = ''; item.xVal = ''; item.errCode = 'Không lỗi'; item.check = ''; item.aiHint = ''; });
+      errLabState.e.forEach(item => { item.userCode = ''; item.userFix = ''; });
+      errLabState.g.forEach(row => { row.val = ''; });
+      document.getElementById('errlab-c-score').textContent = 'Chưa chấm';
+      document.getElementById('errlab-d-score').textContent = 'Chưa chấm';
+      document.getElementById('errlab-e-score').textContent = 'Chưa chấm';
+      document.getElementById('errlab-summary-text').innerHTML =
+        'Hoàn thành các phần <strong>C, D, E, G</strong> rồi bấm <strong>Chấm điểm &amp; Đánh giá Phiếu</strong> để kiểm tra mức độ sẵn sàng trước kì thi.';
+      renderErrorLab();
+      showToast('Đã làm mới Phiếu rèn kĩ năng L1–L6.', 'info');
+    });
+
+    // =========================================================
+    // 7. PHỤ LỤC 2 & PHỤ LỤC 3 (KHẢO SÁT TRƯỚC - SAU CAN THIỆP)
+    // =========================================================
+    const LIKERT_ITEMS = [
+      { id: 'A1', text: 'Em xác định được $x$ đang là số hạng, số bị trừ, số trừ, thừa số, số bị chia hay số chia.' },
+      { id: 'A2', text: 'Em nhớ và áp dụng đúng quy tắc tìm thành phần chưa biết trong phép cộng, trừ, nhân, chia.' },
+      { id: 'A3', text: 'Em thực hiện đúng quy tắc dấu khi cộng, trừ số nguyên.' },
+      { id: 'A4', text: 'Em thực hiện đúng quy tắc dấu khi nhân, chia số nguyên.' },
+      { id: 'A5', text: 'Em xử lí đúng bài có dấu ngoặc hoặc phép trừ số âm.' },
+      { id: 'A6', text: 'Em giải bài Tìm $x$ có từ hai bước trở lên mà không "nhảy bước".' },
+      { id: 'A7', text: 'Em thử lại giá trị $x$ sau khi tìm được.' },
+      { id: 'A8', text: 'Khi làm sai, em thường biết mình sai ở bước nào và vì sao.' }
+    ];
+
+    const DIAG_ERROR_MAP = {
+      L1: { desc: 'Vai trò x / quy tắc thành phần', items: [0, 2, 5, 7] },       // B1, B3, B6, B8
+      L2: { desc: 'Dấu cộng – trừ số nguyên', items: [0, 1, 2, 4, 9] },         // B1, B2, B3, B5, B10
+      L3: { desc: 'Dấu nhân – chia số nguyên', items: [5, 6, 7, 8] },           // B6, B7, B8, B9
+      L4: { desc: 'Số bị trừ – số trừ / số bị chia – số chia', items: [3, 4, 8] }, // B4, B5, B9
+      L5: { desc: 'Ngoặc / đổi dấu', items: [9, 10] },                          // B10, B11
+      L6: { desc: 'Nhiều bước / điều kiện / thử lại', items: [8, 10, 11] }      // B9, B11, B12
+    };
+
+    const pl2State = {
+      group: 'TN',
+      graded: false,
+      a: Array(8).fill(0),
+      b: [
+        { code: 'B1', expr: '$x + 7 = -5$', ans: -12, work: '', xVal: '' },
+        { code: 'B2', expr: '$x + (-8) = 6$', ans: 14, work: '', xVal: '' },
+        { code: 'B3', expr: '$x - 9 = -14$', ans: -5, work: '', xVal: '' },
+        { code: 'B4', expr: '$12 - x = 20$', ans: -8, work: '', xVal: '' },
+        { code: 'B5', expr: '$-5 - x = 7$', ans: -12, work: '', xVal: '' },
+        { code: 'B6', expr: '$-4x = 28$', ans: -7, work: '', xVal: '' },
+        { code: 'B7', expr: '$(-6)x = -42$', ans: 7, work: '', xVal: '' },
+        { code: 'B8', expr: '$x : (-3) = 8$', ans: -24, work: '', xVal: '' },
+        { code: 'B9', expr: '$24 : x = -6$', ans: -4, work: '', xVal: '' },
+        { code: 'B10', expr: '$x - (-7) = -2$', ans: -9, work: '', xVal: '' },
+        { code: 'B11', expr: '$-3(x - 4) = 15$', ans: -1, work: '', xVal: '' },
+        { code: 'B12', expr: '$2x + 7 = -9$', ans: -8, work: '', xVal: '' }
+      ],
+      c1: [], c2: '', c3: ''
+    };
+
+    const pl3State = {
+      group: 'TN',
+      graded: false,
+      a: Array(8).fill(0),
+      b: [
+        { code: 'B1', expr: '$x + 9 = -4$', ans: -13, work: '', xVal: '' },
+        { code: 'B2', expr: '$x + (-6) = 8$', ans: 14, work: '', xVal: '' },
+        { code: 'B3', expr: '$x - 7 = -12$', ans: -5, work: '', xVal: '' },
+        { code: 'B4', expr: '$15 - x = 22$', ans: -7, work: '', xVal: '' },
+        { code: 'B5', expr: '$-4 - x = 9$', ans: -13, work: '', xVal: '' },
+        { code: 'B6', expr: '$-5x = 30$', ans: -6, work: '', xVal: '' },
+        { code: 'B7', expr: '$(-7)x = -49$', ans: 7, work: '', xVal: '' },
+        { code: 'B8', expr: '$x : (-4) = 6$', ans: -24, work: '', xVal: '' },
+        { code: 'B9', expr: '$30 : x = -5$', ans: -6, work: '', xVal: '' },
+        { code: 'B10', expr: '$x - (-9) = -1$', ans: -10, work: '', xVal: '' },
+        { code: 'B11', expr: '$-2(x - 5) = 14$', ans: -2, work: '', xVal: '' },
+        { code: 'B12', expr: '$3x + 8 = -10$', ans: -6, work: '', xVal: '' }
+      ],
+      cPick: 'B1', cInitX: '', cAiReply: '', cAiLoading: false, cFix: '', cCheck: '',
+      d1: '', d2: '', d3: '', d4: '', d5: ''
+    };
+
+    function renderLikertTableHtml(prefix, values) {
+      return `<div class="overflow-x-auto"><table class="w-full min-w-[540px] border-collapse border border-slate-200 text-xs bg-white">
+        <thead>
+          <tr class="bg-slate-100 text-slate-800 font-bold">
+            <th class="border border-slate-200 px-3 py-2 text-left w-12">Mã</th>
+            <th class="border border-slate-200 px-3 py-2 text-left">Nội dung (1 = Chưa bao giờ; 2 = Hiếm khi; 3 = Thỉnh thoảng; 4 = Thường xuyên)</th>
+            <th class="border border-slate-200 px-2.5 py-2 text-center">1</th>
+            <th class="border border-slate-200 px-2.5 py-2 text-center">2</th>
+            <th class="border border-slate-200 px-2.5 py-2 text-center">3</th>
+            <th class="border border-slate-200 px-2.5 py-2 text-center">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${LIKERT_ITEMS.map((item, idx) => `<tr>
+            <td class="border border-slate-200 px-3 py-2 font-bold text-slate-800">${item.id}</td>
+            <td class="border border-slate-200 px-3 py-2 text-slate-700">${item.text}</td>
+            ${[1, 2, 3, 4].map(v => `<td class="border border-slate-200 px-2 py-2 text-center">
+              <input type="radio" name="${prefix}_a_${idx}" value="${v}" data-idx="${idx}" class="${prefix}-a-radio w-4 h-4 accent-blue-600 cursor-pointer" ${values[idx] === v ? 'checked' : ''} />
+            </td>`).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table></div>`;
+    }
+
+    function computeDiagnosticMetrics(st) {
+      const aTotal = st.a.reduce((s, v) => s + (Number(v) || 0), 0);
+      let correct = 0;
+      const wrongIdx = new Set();
+      st.b.forEach((q, idx) => {
+        const val = parseInt(String(q.xVal).trim(), 10);
+        if (!isNaN(val) && val === q.ans) correct++;
+        else wrongIdx.add(idx);
+      });
+      const errFlags = {};
+      Object.keys(DIAG_ERROR_MAP).forEach(code => {
+        errFlags[code] = DIAG_ERROR_MAP[code].items.some(i => wrongIdx.has(i)) ? 1 : 0;
+      });
+      return { correct, aTotal, errFlags };
+    }
+
+    function getSavedDiagResult(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function renderPl2() {
+      const box = document.getElementById('errlab-panel-pl2');
+      if (!box) return;
+      const m = pl2State.graded ? computeDiagnosticMetrics(pl2State) : null;
+
+      box.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold mb-1">PHỤ LỤC 2 · KHẢO SÁT TRƯỚC CAN THIỆP (25 PHÚT)</div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Phiếu Khảo Sát &amp; Chẩn Đoán Lỗi Trước Can Thiệp (Tìm $x \in \mathbb{Z}$)</h2>
+              <p class="text-xs text-slate-500">Làm độc lập; không dùng AI, máy tính cầm tay hoặc tài liệu; trình bày bước làm trước khi nộp.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-semibold text-slate-600">Nhóm:</label>
+              <select id="pl2-group" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold bg-slate-50">
+                <option value="TN" ${pl2State.group === 'TN' ? 'selected' : ''}>TN (Thực nghiệm)</option>
+                <option value="ĐC" ${pl2State.group === 'ĐC' ? 'selected' : ''}>ĐC (Đối chứng)</option>
+              </select>
+              <button type="button" onclick="window.print()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">In phiếu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">A. Tự đánh giá thói quen / kĩ năng (A1–A8)</h3>
+          ${renderLikertTableHtml('pl2', pl2State.a)}
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">B. Bài chẩn đoán – 12 câu (Làm độc lập, không dùng AI)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${pl2State.b.map((q, i) => {
+              const v = parseInt(String(q.xVal).trim(), 10);
+              const ok = pl2State.graded && !isNaN(v) && v === q.ans;
+              return `<div class="p-3 rounded-xl border ${pl2State.graded ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40') : 'border-slate-200 bg-slate-50/50'} space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900">${q.code}. ${q.expr}</span>
+                  ${pl2State.graded ? `<span class="text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'Đúng' : `Đáp án: $x = ${q.ans}$`}</span>` : ''}
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" data-pl2-work="${i}" value="${escapeHtml(q.work)}" placeholder="Bước biến đổi..." class="pl2-b-work flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                  <input type="text" data-pl2-x="${i}" value="${escapeHtml(q.xVal)}" placeholder="x = ..." class="pl2-b-x w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold" />
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">C. Tự phân tích sau khi làm</h3>
+          <div class="text-xs space-y-2">
+            <div>
+              <div class="font-semibold text-slate-700 mb-1">C1. Nhóm bài em chưa chắc nhất:</div>
+              <div class="flex flex-wrap gap-3">
+                ${['Cộng', 'Trừ', 'Nhân', 'Chia', 'Ngoặc', 'Nhiều bước'].map(t => `<label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="${t}" class="pl2-c1 accent-blue-600" ${pl2State.c1.includes(t) ? 'checked' : ''} /><span>${t}</span></label>`).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-700 mb-1">C2. Sau khi tìm được $x$, em thử lại:</div>
+              <div class="flex flex-wrap gap-3">
+                ${['Luôn luôn', 'Thỉnh thoảng', 'Hiếm khi', 'Chưa bao giờ'].map(t => `<label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="pl2_c2" value="${t}" class="pl2-c2 accent-blue-600" ${pl2State.c2 === t ? 'checked' : ''} /><span>${t}</span></label>`).join('')}
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">C3. Điều em muốn giáo viên hỗ trợ thêm:</label>
+              <input id="pl2-c3" type="text" value="${escapeHtml(pl2State.c3)}" placeholder="Nhập nội dung cần hỗ trợ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+
+          ${m ? `<div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs space-y-1.5">
+            <div class="font-bold text-blue-900">D. Thống kê chẩn đoán Trước can thiệp (Quy tắc: mỗi mã L1–L6 tính tối đa 1 lần):</div>
+            <div>Số câu đúng: <strong>${m.correct}/12</strong> • Tổng điểm A1–A8: <strong>${m.aTotal}/32</strong></div>
+            <div class="flex flex-wrap gap-2 pt-1">${Object.keys(m.errFlags).map(c => `<span class="px-2 py-0.5 rounded-md font-bold ${m.errFlags[c] ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${c}: ${m.errFlags[c] ? 'Có mắc (1)' : 'Không (0)'}</span>`).join('')}</div>
+          </div>` : ''}
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-500">Kết quả sẽ được lưu tự động để đối chiếu trong <strong>Phụ lục 3 (Bảng tổng hợp Trước – Sau)</strong>.</div>
+            <button id="btn-pl2-submit" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              Nộp &amp; Lưu kết quả Trước can thiệp
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('pl2-group').addEventListener('change', (e) => { pl2State.group = e.target.value; });
+      box.querySelectorAll('.pl2-a-radio').forEach(r => r.addEventListener('change', () => { pl2State.a[Number(r.dataset.idx)] = Number(r.value); }));
+      box.querySelectorAll('.pl2-b-work').forEach(i => i.addEventListener('input', () => { pl2State.b[Number(i.dataset.pl2Work)].work = i.value; }));
+      box.querySelectorAll('.pl2-b-x').forEach(i => i.addEventListener('input', () => { pl2State.b[Number(i.dataset.pl2X)].xVal = i.value; }));
+      box.querySelectorAll('.pl2-c1').forEach(c => c.addEventListener('change', () => {
+        pl2State.c1 = Array.from(box.querySelectorAll('.pl2-c1:checked')).map(el => el.value);
+      }));
+      box.querySelectorAll('.pl2-c2').forEach(r => r.addEventListener('change', () => { pl2State.c2 = r.value; }));
+      document.getElementById('pl2-c3').addEventListener('input', (e) => { pl2State.c3 = e.target.value; });
+
+      document.getElementById('btn-pl2-submit').addEventListener('click', () => {
+        pl2State.graded = true;
+        const metrics = computeDiagnosticMetrics(pl2State);
+        try {
+          localStorage.setItem('toan6_pl2_result', JSON.stringify({ ...metrics, group: pl2State.group, savedAt: Date.now() }));
+        } catch (err) {}
+        renderPl2();
+        renderPl3();
+        showToast(`Đã chấm & lưu Phụ lục 2 (Trước): ${metrics.correct}/12 câu đúng!`, 'success');
+      });
+
+      renderMath(box);
+    }
+
+    function renderPl3() {
+      const box = document.getElementById('errlab-panel-pl3');
+      if (!box) return;
+      const pre = getSavedDiagResult('toan6_pl2_result');
+      const post = pl3State.graded ? computeDiagnosticMetrics(pl3State) : getSavedDiagResult('toan6_pl3_result');
+
+      const fmtDiff = (afterVal, beforeVal, lowerIsBetter = false) => {
+        if (beforeVal === undefined || beforeVal === null || afterVal === undefined || afterVal === null) return '—';
+        const d = afterVal - beforeVal;
+        if (d === 0) return '0';
+        const sign = d > 0 ? `+${d}` : String(d);
+        const good = lowerIsBetter ? d < 0 : d > 0;
+        return `<span class="font-bold ${good ? 'text-emerald-700' : 'text-rose-700'}">${sign}</span>`;
+      };
+
+      const prePostHtml = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">F. Bảng Tổng Hợp Trước – Sau Của Cùng Học Sinh</h3>
+            <span class="text-xs text-slate-500">${state.student ? `${state.student.name} • ${state.student.className}` : 'Chưa đăng ký'}</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[460px] border-collapse border border-slate-300 text-xs text-center bg-white">
+              <thead>
+                <tr class="bg-slate-100 font-bold text-slate-800">
+                  <th class="border border-slate-300 px-3 py-2 text-left">Chỉ báo</th>
+                  <th class="border border-slate-300 px-3 py-2">Trước (Phụ lục 2)</th>
+                  <th class="border border-slate-300 px-3 py-2">Sau (Phụ lục 3)</th>
+                  <th class="border border-slate-300 px-3 py-2">Chênh lệch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-3 py-2 font-semibold text-left">Số câu đúng / 12</td>
+                  <td class="border border-slate-300 px-3 py-2">${pre ? `${pre.correct}/12` : 'Chưa làm'}</td>
+                  <td class="border border-slate-300 px-3 py-2">${post ? `${post.correct}/12` : 'Chưa làm'}</td>
+                  <td class="border border-slate-300 px-3 py-2">${pre && post ? fmtDiff(post.correct, pre.correct, false) : '—'}</td>
+                </tr>
+                ${['L1', 'L2', 'L3', 'L4', 'L5', 'L6'].map(code => `<tr>
+                  <td class="border border-slate-300 px-3 py-1.5 font-semibold text-left">${code} (${DIAG_ERROR_MAP[code].desc})</td>
+                  <td class="border border-slate-300 px-3 py-1.5">${pre ? pre.errFlags[code] : '—'}</td>
+                  <td class="border border-slate-300 px-3 py-1.5">${post ? post.errFlags[code] : '—'}</td>
+                  <td class="border border-slate-300 px-3 py-1.5">${pre && post ? fmtDiff(post.errFlags[code], pre.errFlags[code], true) : '—'}</td>
+                </tr>`).join('')}
+                <tr class="bg-slate-50 font-semibold">
+                  <td class="border border-slate-300 px-3 py-2 text-left">Tổng điểm A1–A8 (8–32)</td>
+                  <td class="border border-slate-300 px-3 py-2">${pre ? pre.aTotal : '—'}</td>
+                  <td class="border border-slate-300 px-3 py-2">${post ? post.aTotal : '—'}</td>
+                  <td class="border border-slate-300 px-3 py-2">${pre && post ? fmtDiff(post.aTotal, pre.aTotal, false) : '—'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500">Lưu ý: So sánh A1–A8 dùng đúng cùng nội dung và thang đo 1–4. Phần phản hồi AI (C+D) chỉ áp dụng cho nhóm Thực nghiệm (TN) sau khi xong Phần B.</p>
+        </div>
+      `;
+
+      box.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-1">PHỤ LỤC 3 · ĐÁNH GIÁ SAU CAN THIỆP (12 CÂU SONG SONG)</div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Phiếu Đánh Giá Sau Can Thiệp &amp; Tổng Hợp Trước – Sau</h2>
+              <p class="text-xs text-slate-500">Phần A+B làm độc lập, không dùng AI. Phần C+D chỉ mở cho lớp Thực nghiệm (TN) sau khi đã nộp Phần B.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="pl3-group" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold bg-slate-50">
+                <option value="TN" ${pl3State.group === 'TN' ? 'selected' : ''}>TN (Thực nghiệm)</option>
+                <option value="ĐC" ${pl3State.group === 'ĐC' ? 'selected' : ''}>ĐC (Đối chứng)</option>
+              </select>
+              <button type="button" onclick="window.print()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">In phiếu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">A. Tự đánh giá sau can thiệp (A1–A8)</h3>
+          ${renderLikertTableHtml('pl3', pl3State.a)}
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">B. Bài đánh giá sau can thiệp – 12 câu song song (Độc lập, không dùng AI)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${pl3State.b.map((q, i) => {
+              const v = parseInt(String(q.xVal).trim(), 10);
+              const ok = pl3State.graded && !isNaN(v) && v === q.ans;
+              return `<div class="p-3 rounded-xl border ${pl3State.graded ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40') : 'border-slate-200 bg-slate-50/50'} space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900">${q.code}. ${q.expr}</span>
+                  ${pl3State.graded ? `<span class="text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'Đúng' : `Đáp án: $x = ${q.ans}$`}</span>` : ''}
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" data-pl3-work="${i}" value="${escapeHtml(q.work)}" placeholder="Bước biến đổi..." class="pl3-b-work flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                  <input type="text" data-pl3-x="${i}" value="${escapeHtml(q.xVal)}" placeholder="x = ..." class="pl3-b-x w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold" />
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-500">Nộp Phần A+B để chấm điểm, cập nhật Bảng F và mở khóa Phần C+D (nếu là nhóm TN).</div>
+            <button id="btn-pl3-submit" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              Nộp Phần A+B &amp; Chấm điểm
+            </button>
+          </div>
+        </div>
+
+        ${(pl3State.graded && pl3State.group === 'TN') ? `
+          <div class="bg-white rounded-2xl border border-indigo-200 shadow-xs p-4 sm:p-5 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold text-indigo-900">C. Phản hồi với AI (Chỉ nhóm TN, sau khi xong Phần B)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <select id="pl3-c-pick" class="rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white font-semibold">
+                ${pl3State.b.map(q => `<option value="${q.code}" ${pl3State.cPick === q.code ? 'selected' : ''}>${q.code}: ${q.expr.replace(/\$/g, '')}</option>`).join('')}
+              </select>
+              <input id="pl3-c-init" type="text" value="${escapeHtml(pl3State.cInitX)}" placeholder="Kết quả ban đầu em làm: x = ..." class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+              <button id="btn-pl3-ai" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold" ${pl3State.cAiLoading ? 'disabled' : ''}>
+                ${pl3State.cAiLoading ? 'AI đang kiểm tra...' : '🤖 Nhờ AI soi mã lỗi L1–L6'}
+              </button>
+            </div>
+            ${pl3State.cAiReply ? `<div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-slate-800">${pl3State.cAiReply}</div>` : ''}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <input id="pl3-c-fix" type="text" value="${escapeHtml(pl3State.cFix)}" placeholder="Em tự sửa lại bài..." class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+              <input id="pl3-c-check" type="text" value="${escapeHtml(pl3State.cCheck)}" placeholder="Em thử lại kết quả..." class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-2.5 text-xs">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">D. Phản hồi về quá trình dùng AI (Chỉ nhóm TN)</h3>
+            <div><strong>D1. Khi AI chỉ ra lỗi, em:</strong> ${['Tự sửa được ngay', 'Cần thêm gợi ý', 'Vẫn cần giáo viên hỗ trợ'].map(t => `<label class="ml-2 inline-flex items-center gap-1"><input type="radio" name="pl3_d1" value="${t}" class="pl3-d1 accent-indigo-600" ${pl3State.d1 === t ? 'checked' : ''} />${t}</label>`).join('')}</div>
+            <div><strong>D2. Em có còn muốn AI cho đáp án ngay không?</strong> ${['Có', 'Không', 'Tùy bài'].map(t => `<label class="ml-2 inline-flex items-center gap-1"><input type="radio" name="pl3_d2" value="${t}" class="pl3-d2 accent-indigo-600" ${pl3State.d2 === t ? 'checked' : ''} />${t}</label>`).join('')}</div>
+            <div><strong>D3. Mã lỗi L1–L6 giúp em hiểu nguyên nhân sai:</strong> ${['Rõ rệt', 'Một phần', 'Chưa rõ'].map(t => `<label class="ml-2 inline-flex items-center gap-1"><input type="radio" name="pl3_d3" value="${t}" class="pl3-d3 accent-indigo-600" ${pl3State.d3 === t ? 'checked' : ''} />${t}</label>`).join('')}</div>
+            <input id="pl3-d4" type="text" value="${escapeHtml(pl3State.d4)}" placeholder="D4. Điều em đã thay đổi khi làm bài Tìm x..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" />
+            <input id="pl3-d5" type="text" value="${escapeHtml(pl3State.d5)}" placeholder="D5. Điều em vẫn cần giáo viên hỗ trợ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" />
+          </div>
+        ` : ''}
+
+        ${prePostHtml}
+      `;
+
+      document.getElementById('pl3-group').addEventListener('change', (e) => { pl3State.group = e.target.value; renderPl3(); });
+      box.querySelectorAll('.pl3-a-radio').forEach(r => r.addEventListener('change', () => { pl3State.a[Number(r.dataset.idx)] = Number(r.value); }));
+      box.querySelectorAll('.pl3-b-work').forEach(i => i.addEventListener('input', () => { pl3State.b[Number(i.dataset.pl3Work)].work = i.value; }));
+      box.querySelectorAll('.pl3-b-x').forEach(i => i.addEventListener('input', () => { pl3State.b[Number(i.dataset.pl3X)].xVal = i.value; }));
+
+      document.getElementById('btn-pl3-submit').addEventListener('click', () => {
+        pl3State.graded = true;
+        const metrics = computeDiagnosticMetrics(pl3State);
+        try {
+          localStorage.setItem('toan6_pl3_result', JSON.stringify({ ...metrics, group: pl3State.group, savedAt: Date.now() }));
+        } catch (err) {}
+        renderPl3();
+        showToast(`Đã chấm & lưu Phụ lục 3 (Sau): ${metrics.correct}/12 câu đúng!`, 'success');
+      });
+
+      if (pl3State.graded && pl3State.group === 'TN') {
+        document.getElementById('pl3-c-pick').addEventListener('change', (e) => { pl3State.cPick = e.target.value; });
+        document.getElementById('pl3-c-init').addEventListener('input', (e) => { pl3State.cInitX = e.target.value; });
+        document.getElementById('pl3-c-fix').addEventListener('input', (e) => { pl3State.cFix = e.target.value; });
+        document.getElementById('pl3-c-check').addEventListener('input', (e) => { pl3State.cCheck = e.target.value; });
+        box.querySelectorAll('.pl3-d1').forEach(r => r.addEventListener('change', () => { pl3State.d1 = r.value; }));
+        box.querySelectorAll('.pl3-d2').forEach(r => r.addEventListener('change', () => { pl3State.d2 = r.value; }));
+        box.querySelectorAll('.pl3-d3').forEach(r => r.addEventListener('change', () => { pl3State.d3 = r.value; }));
+        document.getElementById('pl3-d4').addEventListener('input', (e) => { pl3State.d4 = e.target.value; });
+        document.getElementById('pl3-d5').addEventListener('input', (e) => { pl3State.d5 = e.target.value; });
+        document.getElementById('btn-pl3-ai').addEventListener('click', async () => {
+          const picked = pl3State.b.find(q => q.code === pl3State.cPick);
+          if (!picked) return;
+          pl3State.cAiLoading = true;
+          renderPl3();
+          const prompt = `Hãy kiểm tra bài giải Tìm x của em cho câu ${picked.code}: ${picked.expr.replace(/\$/g, '')}. Kết quả ban đầu của em: x = ${pl3State.cInitX || picked.xVal || 'chưa ghi'}. Không cho đáp án ngay. Hãy xác định mã lỗi L1–L6, chỉ ra bước em cần xem lại và đặt một câu hỏi gợi ý để em tự sửa.`;
+          try {
+            let reply = null;
+            if (state.proxyUrl) reply = await callAppsScriptProxy(prompt);
+            else if (state.geminiApiKey) reply = await callGeminiOptional(prompt);
+            pl3State.cAiReply = reply ? escapeHtml(reply).replace(/\n/g, '<br/>') : `Hãy kiểm tra lại vai trò của $x$ và quy tắc dấu trong ${picked.expr}.`;
+          } catch (err) {
+            pl3State.cAiReply = `Hãy kiểm tra lại vai trò của $x$ và quy tắc dấu trong ${picked.expr}.`;
+          } finally {
+            pl3State.cAiLoading = false;
+            renderPl3();
+          }
+        });
+      }
+
+      renderMath(box);
+    }
+
+    function setPlTab(tabName) {
+      document.querySelectorAll('.pl-tab-btn').forEach(btn => {
+        const active = btn.dataset.pltab === tabName;
+        btn.className = active
+          ? 'pl-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-xs transition'
+          : 'pl-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      ['pl1', 'pl2', 'pl3'].forEach(t => {
+        const el = document.getElementById(`errlab-panel-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName === 'pl2') renderPl2();
+      if (tabName === 'pl3') renderPl3();
+    }
+
+    document.querySelectorAll('.pl-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setPlTab(btn.dataset.pltab));
+    });
+
     // Init
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('header-avatar').src = TEACHER_AVATAR_SRC;
@@ -2998,6 +3811,9 @@
       saveStats();
       updateChatModeBadge();
       renderGlossary();
+      renderErrorLab();
+      renderPl2();
+      renderPl3();
       initChatbotWelcome();
       generatePracticeSet();
       const savedGrade = state.student && (state.student.className.match(/^(6|7|8|9)/) || [])[1];
