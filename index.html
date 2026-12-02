@@ -1657,6 +1657,28 @@
       return null;
     }
 
+    async function logResultToSheet(payload) {
+      const url = state.proxyUrl || DEFAULT_PROXY_URL;
+      if (!url) return;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'log_result',
+            student: state.student || { name: 'Ẩn danh', className: state.grade || '', stt: '' },
+            grade: state.grade,
+            ...payload
+          })
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast('Đã ghi nhận kết quả lên Google Sheets của Thầy!', 'success');
+        }
+      } catch (e) {}
+    }
+
     async function callGeminiOptional(userText) {
       const systemPrompt = state.grade === '8'
         ? `Bạn là Thầy Thuận, giáo viên Toán lớp 8 Trường THCS Lê Anh Xuân (P. Phú Thọ Hòa), dạy theo bộ sách Kết nối tri thức với cuộc sống (HKI: Đa thức, Hằng đẳng thức đáng nhớ, Phân tích đa thức thành nhân tử, Tứ giác, Định lí Thalès, Dữ liệu và biểu đồ). Hướng dẫn giải từng bước rõ ràng (Socratic). Trình bày công thức toán trong $...$ chuẩn LaTeX.`
@@ -3107,6 +3129,10 @@
         `Kết quả theo Ma trận HK1: <strong class="text-emerald-700">${correctCount}/${hk1State.questions.length} câu đúng (${earnedStr} / ${maxStr} điểm)</strong>`;
       renderHk1Questions();
       showToast(`Đã chấm bài thi HK1: ${earnedStr}/${maxStr} điểm!`, earned >= maxPts * 0.7 ? 'success' : 'info');
+      logResultToSheet({
+        sheetType: state.grade === '8' ? 'Cuối kì I - Toán 8' : 'Cuối kì I - Toán 6',
+        score: `${earnedStr}/${maxStr} (${correctCount}/${hk1State.questions.length} câu)`
+      });
     }
 
     document.getElementById('hk1-topic-select').addEventListener('change', (e) => {
@@ -3355,6 +3381,10 @@
 
       renderErrorLab();
       showToast(`Đã chấm Phiếu L1–L6: ${totalRight}/${totalItems} (${pct}%)`, passed ? 'success' : 'info');
+      logResultToSheet({
+        sheetType: 'Phụ lục 1 (L1–L6)',
+        score: `${totalRight}/${totalItems} (${pct}%)`
+      });
     }
 
     document.getElementById('btn-errlab-grade').addEventListener('click', gradeErrorLab);
@@ -3591,6 +3621,13 @@
         renderPl2();
         renderPl3();
         showToast(`Đã chấm & lưu Phụ lục 2 (Trước): ${metrics.correct}/12 câu đúng!`, 'success');
+        logResultToSheet({
+          sheetType: 'Phụ lục 2 (Trước can thiệp)',
+          group: pl2State.group,
+          score: `${metrics.correct}/12`,
+          aTotal: metrics.aTotal,
+          errFlags: metrics.errFlags
+        });
       });
 
       renderMath(box);
@@ -3747,6 +3784,13 @@
         } catch (err) {}
         renderPl3();
         showToast(`Đã chấm & lưu Phụ lục 3 (Sau): ${metrics.correct}/12 câu đúng!`, 'success');
+        logResultToSheet({
+          sheetType: 'Phụ lục 3 (Sau can thiệp)',
+          group: pl3State.group,
+          score: `${metrics.correct}/12`,
+          aTotal: metrics.aTotal,
+          errFlags: metrics.errFlags
+        });
       });
 
       if (pl3State.graded && pl3State.group === 'TN') {
