@@ -90,11 +90,12 @@
         <button type="button" data-lang="bi" class="lang-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:bg-slate-100">Song ngữ</button>
       </div>
       <div class="flex items-center gap-1.5">
-        <span class="text-slate-500 font-medium mr-1">Chọn lớp:</span>
+        <span class="text-slate-500 font-medium mr-1">Khối học:</span>
         <button type="button" data-grade="6" class="grade-btn px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white">Lớp 6</button>
         <button type="button" data-grade="7" class="grade-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:bg-slate-100">Lớp 7</button>
         <button type="button" data-grade="8" class="grade-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:bg-slate-100">Lớp 8</button>
         <button type="button" data-grade="9" class="grade-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:bg-slate-100">Lớp 9</button>
+        <span id="grade-lock-badge" class="hidden text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">🔒 Theo tài khoản</span>
       </div>
     </div>
   </div>
@@ -150,7 +151,7 @@
       <!-- THỬ NHANH BÀI LÀM MẪU -->
       <div class="pt-3 border-t border-slate-100 space-y-2">
         <div class="px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">THỬ NHANH BÀI LÀM MẪU</div>
-        <div class="space-y-1">
+        <div id="sidebar-samples-list" class="space-y-1">
           <button type="button" data-sample="x + 15 = -8" class="sidebar-sample-btn w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-slate-700 hover:bg-slate-100 text-left transition">
             <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
             <span class="truncate">Bài 1 (Toán 6): Cộng, trừ số nguyên</span>
@@ -264,7 +265,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">Tự luyện Toán 6 theo cấu trúc Công văn 7991</h2>
+              <h2 id="practice-title" class="text-base sm:text-lg font-bold text-slate-900">Tự luyện Toán 6 theo cấu trúc Công văn 7991</h2>
               <p class="text-xs text-slate-500">Gồm 3 dạng chuẩn: Trắc nghiệm nhiều lựa chọn • Đúng/Sai • Tự luận trả lời ngắn</p>
             </div>
             <div class="flex items-center gap-2">
@@ -309,7 +310,7 @@
 
           <!-- Topic Selector -->
           <div>
-            <label for="topic-select" class="block text-xs font-semibold text-slate-600 mb-1.5">Chọn dạng bài tìm $x$ (Chương III - KNTT):</label>
+            <label id="practice-topic-label" for="topic-select" class="block text-xs font-semibold text-slate-600 mb-1.5">Chọn dạng bài tìm $x$ (Chương III - KNTT):</label>
             <select id="topic-select"
               class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="all">Tổng hợp tất cả các dạng (Bài 13 – 17)</option>
@@ -428,12 +429,12 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-1">
+              <div id="hk1-header-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-1">
                 <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-                MA TRẬN THCS LÊ ANH XUÂN · NĂM HỌC 2025 – 2026
+                <span>MA TRẬN THCS LÊ ANH XUÂN · NĂM HỌC 2025 – 2026</span>
               </div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">Đề Ôn tập Kiểm tra Cuối kì I — Toán 6 (90 phút)</h2>
-              <p class="text-xs text-slate-500">Chuẩn ma trận 26 câu (10,0 điểm): 12 câu Nhiều lựa chọn (3đ) • 4 câu Đúng/Sai (1đ) • 4 câu Trả lời ngắn (1đ) • 6 câu Tự luận (5đ)</p>
+              <h2 id="hk1-header-title" class="text-base sm:text-lg font-bold text-slate-900">Đề Ôn tập Kiểm tra Cuối kì I — Toán 6 (90 phút)</h2>
+              <p id="hk1-header-subtitle" class="text-xs text-slate-500">Chuẩn ma trận 26 câu (10,0 điểm): 12 câu Nhiều lựa chọn (3đ) • 4 câu Đúng/Sai (1đ) • 4 câu Trả lời ngắn (1đ) • 6 câu Tự luận (5đ)</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" data-view="chat" class="mode-jump-btn px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition">
@@ -461,10 +462,10 @@
             </div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
               <div>
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Phân bổ mức độ (Ma trận 2025–2026)</div>
-                <div class="text-xs text-slate-700 mt-0.5">Biết: <strong>35%</strong> • Hiểu: <strong>35%</strong> • Vận dụng: <strong>30%</strong></div>
+                <div id="hk1-dist-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Phân bổ mức độ (Ma trận 2025–2026)</div>
+                <div id="hk1-dist-detail" class="text-xs text-slate-700 mt-0.5">Biết: <strong>35%</strong> • Hiểu: <strong>35%</strong> • Vận dụng: <strong>30%</strong></div>
               </div>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">26 Câu</span>
+              <span id="hk1-total-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">26 Câu</span>
             </div>
           </div>
         </div>
@@ -941,11 +942,87 @@
       }
     }
 
+    function buildGrade8PracticeProblem(topicKey) {
+      const topics = ['g8_identities', 'g8_factor', 'g8_solve_x', 'g8_thales'];
+      const chosen = topicKey === 'all' ? topics[randInt(0, topics.length - 1)] : topicKey;
+
+      if (chosen === 'g8_identities') {
+        const a = randInt(2, 6), x = randInt(2, 5);
+        // (x + a)^2 - x^2 = 2ax + a^2
+        const ans = 2 * a * x + a * a;
+        return {
+          topic: 'g8_identities', topicLabel: 'Toán 8 · Hằng đẳng thức đáng nhớ',
+          rawExpr: `(x + ${a})^2 - x^2 tai x = ${x}`,
+          promptLatex: `Tính giá trị của biểu thức $P = (x + ${a})^2 - x^2$ tại $x = ${x}$`,
+          answer: ans, answerDisplay: `$P = ${ans}$`, optionPrefix: 'P =',
+          distractors: [a * a, ans + 2 * a, 2 * a * x],
+          steps: [
+            `Khai triển $(x + ${a})^2 = x^2 + ${2 * a}x + ${a * a}$.`,
+            `Rút gọn: $P = x^2 + ${2 * a}x + ${a * a} - x^2 = ${2 * a}x + ${a * a}$.`,
+            `Thay $x = ${x}$: $P = ${2 * a} \\cdot ${x} + ${a * a} = ${ans}$.`
+          ],
+          commonMistake: `Lỗi hay gặp: Quên $2AB$ khi khai triển $(x + ${a})^2$.`
+        };
+      }
+
+      if (chosen === 'g8_factor') {
+        const k = randInt(2, 7), x = randInt(k + 2, k + 6);
+        const ans = (x - k) * (x + k);
+        return {
+          topic: 'g8_factor', topicLabel: 'Toán 8 · Phân tích đa thức thành nhân tử',
+          rawExpr: `x^2 - ${k * k} tai x = ${x}`,
+          promptLatex: `Phân tích $B = x^2 - ${k * k}$ thành nhân tử rồi tính giá trị tại $x = ${x}$`,
+          answer: ans, answerDisplay: `$B = ${ans}$`, optionPrefix: 'B =',
+          distractors: [ans + k, x * x + k * k, (x - k) * (x - k)],
+          steps: [
+            `Áp dụng hiệu hai bình phương: $x^2 - ${k}^2 = (x - ${k})(x + ${k})$.`,
+            `Thay $x = ${x}$: $(${x} - ${k})(${x} + ${k}) = ${x - k} \\cdot ${x + k} = ${ans}$.`
+          ],
+          commonMistake: `Lỗi hay gặp: Nhầm $x^2 - ${k * k}$ thành $(x - ${k})^2$.`
+        };
+      }
+
+      if (chosen === 'g8_solve_x') {
+        const r1 = randInt(2, 6), r2 = randInt(1, 5);
+        const ans = r1 + r2;
+        return {
+          topic: 'g8_solve_x', topicLabel: 'Toán 8 · Tìm x (Phân tích nhân tử)',
+          rawExpr: `x(x - ${r1}) - ${r2}(x - ${r1}) = 0`,
+          promptLatex: `Tìm $x$ biết $x(x - ${r1}) - ${r2}(x - ${r1}) = 0$, tính <strong>tổng các giá trị</strong> của $x$`,
+          answer: ans, answerDisplay: `$${ans}$`, optionPrefix: 'Tổng =',
+          distractors: [r1, r1 - r2, r1 * r2],
+          steps: [
+            `Đặt nhân tử chung $(x - ${r1})$: $(x - ${r1})(x - ${r2}) = 0$.`,
+            `Suy ra $x = ${r1}$ hoặc $x = ${r2}$.`,
+            `Tổng các giá trị của $x$ là: $${r1} + ${r2} = ${ans}$.`
+          ],
+          commonMistake: `Lỗi hay gặp: Quên xét trường hợp thứ hai khi đưa về phương trình tích.`
+        };
+      }
+
+      // g8_thales
+      const sc = randInt(2, 4);
+      const ad = sc * 2, db = sc * 3, ae = 4;
+      const ec = (ae * db) / ad;
+      return {
+        topic: 'g8_thales', topicLabel: 'Toán 8 · Định lí Thalès',
+        rawExpr: `AD=${ad}, DB=${db}, AE=${ae}, tinh EC`,
+        promptLatex: `Cho $\\triangle ABC$ có $DE \\parallel BC$ ($D \\in AB, E \\in AC$), biết $AD = ${ad}\\text{ cm}, DB = ${db}\\text{ cm}, AE = ${ae}\\text{ cm}$. Tính độ dài $EC$ (cm)`,
+        answer: ec, answerDisplay: `$EC = ${ec}\\text{ cm}$`, optionPrefix: 'EC =',
+        distractors: [ec + 2, ec - 1, ec * 2],
+        steps: [
+          `Vì $DE \\parallel BC$, theo định lí Thalès: $\\frac{AD}{DB} = \\frac{AE}{EC}$.`,
+          `Thay số: $\\frac{${ad}}{${db}} = \\frac{${ae}}{EC} \\Rightarrow EC = \\frac{${ae} \\cdot ${db}}{${ad}} = ${ec}\\text{ cm}$.`
+        ],
+        commonMistake: `Lỗi hay gặp: Viết nhầm tỉ số $\\frac{AD}{AB} = \\frac{AE}{EC}$.`
+      };
+    }
+
     function generatePracticeSet() {
       const count = state.format === 'tf' ? 3 : 4;
       const list = [];
       for (let i = 0; i < count; i++) {
-        const base = buildSingleProblem(state.topic);
+        const base = state.grade === '8' ? buildGrade8PracticeProblem(state.topic) : buildSingleProblem(state.topic);
         const id = `q_${i}_${Date.now()}`;
         if (state.format === 'mcq') {
           let options = [];
@@ -955,7 +1032,8 @@
             const uniqueVals = new Set([base.answer]);
             for (const d of base.distractors) if (!uniqueVals.has(d)) uniqueVals.add(d);
             while (uniqueVals.size < 4) uniqueVals.add(base.answer + randNonZero(-5, 5));
-            options = shuffle(Array.from(uniqueVals).slice(0, 4).map(v => ({ text: `$x = ${v}$`, isCorrect: v === base.answer })));
+            const prefix = base.optionPrefix || 'x =';
+            options = shuffle(Array.from(uniqueVals).slice(0, 4).map(v => ({ text: `$${prefix} ${v}$`, isCorrect: v === base.answer })));
           }
           list.push({ id, ...base, format: 'mcq', options });
         } else if (state.format === 'tf') {
@@ -1449,7 +1527,7 @@
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ question: userText })
+        body: JSON.stringify({ question: userText, grade: state.grade })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
@@ -1458,7 +1536,9 @@
     }
 
     async function callGeminiOptional(userText) {
-      const systemPrompt = `Bạn là Thầy Thuận, giáo viên Toán lớp 6 Trường THCS Lê Anh Xuân (P. Phú Thọ Hòa), dạy theo bộ sách Kết nối tri thức với cuộc sống (Chương III: Số nguyên). Hướng dẫn tìm x theo từng bước nhỏ (Socratic). Trình bày công thức toán trong $...$ chuẩn LaTeX.`;
+      const systemPrompt = state.grade === '8'
+        ? `Bạn là Thầy Thuận, giáo viên Toán lớp 8 Trường THCS Lê Anh Xuân (P. Phú Thọ Hòa), dạy theo bộ sách Kết nối tri thức với cuộc sống (HKI: Đa thức, Hằng đẳng thức đáng nhớ, Phân tích đa thức thành nhân tử, Tứ giác, Định lí Thalès, Dữ liệu và biểu đồ). Hướng dẫn giải từng bước rõ ràng (Socratic). Trình bày công thức toán trong $...$ chuẩn LaTeX.`
+        : `Bạn là Thầy Thuận, giáo viên Toán lớp 6 Trường THCS Lê Anh Xuân (P. Phú Thọ Hòa), dạy theo bộ sách Kết nối tri thức với cuộc sống (Chương III: Số nguyên). Hướng dẫn tìm x theo từng bước nhỏ (Socratic). Trình bày công thức toán trong $...$ chuẩn LaTeX.`;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
       const res = await fetch(url, {
         method: 'POST',
@@ -1634,18 +1714,140 @@
       });
     });
 
-    document.querySelectorAll('.grade-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.grade = btn.dataset.grade;
-        document.querySelectorAll('.grade-btn').forEach(b => {
-          b.className = b.dataset.grade === state.grade
-            ? 'grade-btn px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white'
-            : 'grade-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:bg-slate-100';
-        });
-        if (state.grade !== '6') {
-          showToast(`Hiện bộ đề chuyên sâu đang tối ưu cho Lớp 6 (Số nguyên). Bạn vẫn có thể hỏi AI Thầy Thuận cho Lớp ${state.grade}!`, 'info');
+    function getLockedStudentGrade() {
+      if (!state.student || !state.student.className) return null;
+      return (state.student.className.match(/^(6|7|8|9)/) || [])[1] || null;
+    }
+
+    function setGrade(grade, silent = false) {
+      const locked = getLockedStudentGrade();
+      if (locked && String(grade) !== locked) {
+        if (!silent) {
+          showToast(`Tài khoản lớp ${state.student.className} chỉ học nội dung Khối ${locked}. Bấm "Đổi" ở thông tin học sinh để đổi lớp.`, 'error');
         }
+        grade = locked;
+      }
+
+      state.grade = String(grade);
+      document.querySelectorAll('.grade-btn').forEach(b => {
+        const isCurrent = b.dataset.grade === state.grade;
+        b.className = isCurrent
+          ? 'grade-btn px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white'
+          : 'grade-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:bg-slate-100';
+        b.classList.toggle('hidden', Boolean(locked && !isCurrent));
       });
+      const lockBadge = document.getElementById('grade-lock-badge');
+      if (lockBadge) lockBadge.classList.toggle('hidden', !locked);
+
+      const samplesBox = document.getElementById('sidebar-samples-list');
+      if (samplesBox) {
+        const samples = state.grade === '8' ? [
+          { sample: 'Khai triển hằng đẳng thức (x + 3)^2 - (x - 2)(x + 2)', color: 'bg-rose-500', label: 'Bài 1 (Toán 8): Hằng đẳng thức' },
+          { sample: 'Phân tích đa thức thành nhân tử: x^2 - 5x + 6', color: 'bg-amber-500', label: 'Bài 2 (Toán 8): Phân tích nhân tử' },
+          { sample: 'Tìm x biết: (x - 3)^2 - x(x + 2) = 1', color: 'bg-emerald-500', label: 'Bài 3 (Toán 8): Tìm x bậc 1/bậc 2' },
+          { sample: 'Giải thích định lí Thalès trong tam giác ABC', color: 'bg-indigo-500', label: 'Bài 4 (Toán 8): Định lí Thalès' }
+        ] : [
+          { sample: 'x + 15 = -8', color: 'bg-rose-500', label: 'Bài 1 (Toán 6): Cộng, trừ số nguyên' },
+          { sample: '12 - (x + 3) = -5', color: 'bg-amber-500', label: 'Bài 2 (Toán 6): Quy tắc dấu ngoặc' },
+          { sample: '(x - 4)(x + 7) = 0', color: 'bg-emerald-500', label: 'Bài 3 (Toán 6): Tích bằng 0' },
+          { sample: '6 chia hết cho x', color: 'bg-indigo-500', label: 'Bài 4 (Toán 6): Chia hết & Ước âm' }
+        ];
+        samplesBox.innerHTML = samples.map(s => `
+          <button type="button" data-sample="${s.sample}" class="sidebar-sample-btn w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-slate-700 hover:bg-slate-100 text-left transition">
+            <span class="w-2 h-2 rounded-full ${s.color} shrink-0"></span>
+            <span class="truncate">${s.label}</span>
+          </button>`).join('');
+        samplesBox.querySelectorAll('.sidebar-sample-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setView('chat');
+            handleChatSubmit(btn.dataset.sample);
+          });
+        });
+      }
+
+      const hk1Badge = document.getElementById('hk1-header-badge');
+      const hk1Title = document.getElementById('hk1-header-title');
+      const hk1Sub = document.getElementById('hk1-header-subtitle');
+      const hk1DistLabel = document.getElementById('hk1-dist-label');
+      const hk1DistDetail = document.getElementById('hk1-dist-detail');
+      const hk1TotalBadge = document.getElementById('hk1-total-badge');
+      const hk1Select = document.getElementById('hk1-topic-select');
+
+      if (hk1Select) {
+        if (state.grade === '8') {
+          if (hk1Badge) hk1Badge.querySelector('span').textContent = 'TOÁN 8 HKI · KẾT NỐI TRI THỨC VỚI CUỘC SỐNG';
+          if (hk1Title) hk1Title.textContent = 'Đề Ôn tập Kiểm tra Cuối kì I — Toán 8 (90 phút)';
+          if (hk1Sub) hk1Sub.textContent = 'Tỉ lệ chuẩn 2đ Trắc nghiệm – 8đ Tự luận (14 câu · 10,0 điểm): Chương I–V (Đa thức, Hằng đẳng thức, Tứ giác, Thalès, Biểu đồ)';
+          if (hk1DistLabel) hk1DistLabel.textContent = 'Cấu trúc đề Toán 8 HKI (KNTT)';
+          if (hk1DistDetail) hk1DistDetail.innerHTML = 'Trắc nghiệm: <strong>2,0 điểm (8 câu)</strong> • Tự luận: <strong>8,0 điểm (6 câu)</strong>';
+          if (hk1TotalBadge) hk1TotalBadge.textContent = '14 Câu';
+          hk1Select.innerHTML = `
+            <option value="all">Đề chuẩn Toán 8 HKI đầy đủ (14 câu · 10,0 điểm)</option>
+            <option value="part1">Phần A: Trắc nghiệm (Câu 1 – 8 · 2,0 điểm)</option>
+            <option value="part4">Phần B: Tự luận chi tiết (Câu 9 – 14 · 8,0 điểm)</option>
+          `;
+        } else {
+          if (hk1Badge) hk1Badge.querySelector('span').textContent = 'MA TRẬN THCS LÊ ANH XUÂN · NĂM HỌC 2025 – 2026';
+          if (hk1Title) hk1Title.textContent = 'Đề Ôn tập Kiểm tra Cuối kì I — Toán 6 (90 phút)';
+          if (hk1Sub) hk1Sub.textContent = 'Chuẩn ma trận 26 câu (10,0 điểm): 12 câu Nhiều lựa chọn (3đ) • 4 câu Đúng/Sai (1đ) • 4 câu Trả lời ngắn (1đ) • 6 câu Tự luận (5đ)';
+          if (hk1DistLabel) hk1DistLabel.textContent = 'Phân bổ mức độ (Ma trận 2025–2026)';
+          if (hk1DistDetail) hk1DistDetail.innerHTML = 'Biết: <strong>35%</strong> • Hiểu: <strong>35%</strong> • Vận dụng: <strong>30%</strong>';
+          if (hk1TotalBadge) hk1TotalBadge.textContent = '26 Câu';
+          hk1Select.innerHTML = `
+            <option value="all">Đề chuẩn Ma trận đầy đủ (Câu 1 – 26 · 10,0 điểm)</option>
+            <option value="part1">Phần A.1: Trắc nghiệm Nhiều lựa chọn (Câu 1 – 12 · 3,0đ)</option>
+            <option value="part2">Phần A.2: Trắc nghiệm Đúng / Sai (Câu 13 – 16 · 1,0đ)</option>
+            <option value="part3">Phần A.3: Trắc nghiệm Trả lời ngắn (Câu 17 – 20 · 1,0đ)</option>
+            <option value="part4">Phần B: Tự luận chi tiết (Câu 21 – 26 · 5,0đ)</option>
+          `;
+        }
+        hk1State.topic = 'all';
+        generateHk1Exam();
+      }
+
+      const pracTitle = document.getElementById('practice-title');
+      const pracTopicLabel = document.getElementById('practice-topic-label');
+      const topicSelect = document.getElementById('topic-select');
+      if (topicSelect) {
+        if (state.grade === '8') {
+          if (pracTitle) pracTitle.textContent = 'Tự luyện Toán 8 HKI theo cấu trúc Công văn 7991';
+          if (pracTopicLabel) pracTopicLabel.textContent = 'Chọn chuyên đề Toán 8 HKI (KNTT):';
+          topicSelect.innerHTML = `
+            <option value="all">Tổng hợp tất cả các chuyên đề Toán 8 HKI</option>
+            <option value="g8_identities">Chuyên đề 1: Hằng đẳng thức đáng nhớ</option>
+            <option value="g8_factor">Chuyên đề 2: Phân tích đa thức thành nhân tử</option>
+            <option value="g8_solve_x">Chuyên đề 3: Tìm x (Đưa về phương trình tích)</option>
+            <option value="g8_thales">Chuyên đề 4: Định lí Thalès trong tam giác</option>
+          `;
+        } else {
+          if (pracTitle) pracTitle.textContent = 'Tự luyện Toán 6 theo cấu trúc Công văn 7991';
+          if (pracTopicLabel) pracTopicLabel.textContent = 'Chọn dạng bài tìm $x$ (Chương III - KNTT):';
+          topicSelect.innerHTML = `
+            <option value="all">Tổng hợp tất cả các dạng (Bài 13 – 17)</option>
+            <option value="add_sub">Dạng 1: Phép cộng &amp; phép trừ số nguyên (Bài 14)</option>
+            <option value="brackets">Dạng 2: Quy tắc dấu ngoặc (Bài 15)</option>
+            <option value="mul_zero">Dạng 3: Phép nhân &amp; tích bằng 0 (Bài 16)</option>
+            <option value="div_factor">Dạng 4: Phép chia hết, Ước &amp; Bội (Bài 17)</option>
+          `;
+        }
+        state.topic = 'all';
+        generatePracticeSet();
+        if (pracTopicLabel) renderMath(pracTopicLabel);
+      }
+
+      if (!silent) {
+        if (state.grade === '8') {
+          showToast('Đã chuyển sang chế độ Toán 8 HKI (KNTT · Đề 2đ TN – 8đ TL)!', 'success');
+        } else if (state.grade === '6') {
+          showToast('Đã chuyển về chế độ Toán 6 (KNTT).', 'info');
+        } else {
+          showToast(`Đã chọn Lớp ${state.grade}. Hiện bộ đề chuyên sâu tối ưu cho Lớp 6 & Lớp 8; bạn vẫn có thể hỏi AI Thầy Thuận cho Lớp ${state.grade}!`, 'info');
+        }
+      }
+    }
+
+    document.querySelectorAll('.grade-btn').forEach(btn => {
+      btn.addEventListener('click', () => setGrade(btn.dataset.grade, false));
     });
 
     document.querySelectorAll('.format-btn').forEach(btn => {
@@ -1762,11 +1964,20 @@
         return;
       }
 
+      const detectedGrade = (className.match(/^(6|7|8|9)/) || [])[1];
+      if (!detectedGrade) {
+        errEl.textContent = 'Tên lớp phải bắt đầu bằng khối 6, 7, 8 hoặc 9 (VD: 6A1, 8A2).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
       state.student = { name, className, stt };
       try { localStorage.setItem('toan6_student_profile', JSON.stringify(state.student)); } catch (err) {}
       updateStudentUI();
+      setGrade(detectedGrade, true);
       document.getElementById('student-reg-modal').classList.add('hidden');
-      showToast(`Chào em ${name} (Lớp ${className} - STT ${stt})!`, 'success');
+      showToast(`Chào em ${name} (Lớp ${className} - STT ${stt})! Hệ thống đã khóa vào Khối ${detectedGrade}.`, 'success');
     });
 
     // =========================================================
@@ -1828,7 +2039,7 @@
       </div>`;
     }
 
-    function buildBarChartSvg(counts) {
+    function buildBarChartSvg(counts, chartTitle = 'Biểu đồ cột: Điểm kiểm tra thường xuyên Toán 6') {
       const scores = [7, 8, 9, 10];
       const colors = ['#2563eb', '#f97316', '#64748b', '#eab308'];
       const maxVal = Math.max(12, ...counts.map(c => c + 2));
@@ -1842,7 +2053,7 @@
                 <text x="${x + 17}" y="152" text-anchor="middle" font-size="11" font-weight="semibold" fill="#334155">Điểm ${s}</text>`;
       }).join('');
       return `<svg viewBox="0 0 340 168" class="w-full max-w-md bg-white border border-slate-200 rounded-xl p-2 mt-2">
-        <text x="170" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Biểu đồ cột: Điểm kiểm tra thường xuyên Toán 6</text>
+        <text x="170" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">${chartTitle}</text>
         <line x1="36" y1="25" x2="36" y2="135" stroke="#94a3b8" stroke-width="1.2"/>
         <line x1="36" y1="135" x2="320" y2="135" stroke="#94a3b8" stroke-width="1.2"/>
         ${bars}
@@ -2295,7 +2506,8 @@
 
       const plainPrompt = q.promptHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const plainRubric = q.solutionHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      const gradingPrompt = `Bạn là Thầy Thuận, giáo viên Toán 6 Trường THCS Lê Anh Xuân. Hãy đọc ảnh bài làm viết tay của học sinh cho Câu ${q.id} (${q.points} điểm) và chấm điểm theo biểu điểm sau:\n- Đề bài: ${plainPrompt}\n- Đáp án / Hướng dẫn chấm chuẩn: ${plainRubric} (Đáp số đúng: ${q.answer})\n\nYêu cầu phản hồi ngắn gọn, khích lệ học sinh:\n1) Nhận xét từng bước làm trong ảnh (đúng ở đâu, sai/thiếu ở đâu).\n2) Chấm điểm đề xuất (ví dụ: ${q.points}/${q.points} điểm).\n3) Trình bày công thức toán trong $...$ chuẩn LaTeX.`;
+      const gradeLabel = state.grade === '8' ? 'Toán 8 (HKI - Kết nối tri thức)' : 'Toán 6';
+      const gradingPrompt = `Bạn là Thầy Thuận, giáo viên ${gradeLabel} Trường THCS Lê Anh Xuân. Hãy đọc ảnh bài làm viết tay của học sinh cho Câu ${q.id} (${q.points} điểm) và chấm điểm theo biểu điểm sau:\n- Đề bài: ${plainPrompt}\n- Đáp án / Hướng dẫn chấm chuẩn: ${plainRubric} (Đáp số đúng: ${q.answer})\n\nYêu cầu phản hồi ngắn gọn, khích lệ học sinh:\n1) Nhận xét từng bước làm trong ảnh (đúng ở đâu, sai/thiếu ở đâu).\n2) Chấm điểm đề xuất (ví dụ: ${q.points}/${q.points} điểm).\n3) Trình bày công thức toán trong $...$ chuẩn LaTeX.`;
 
       try {
         let replyText = '';
@@ -2324,6 +2536,7 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               question: gradingPrompt,
+              grade: state.grade,
               imageBase64: q.imageBase64,
               mimeType: q.imageMime || 'image/jpeg'
             })
@@ -2345,14 +2558,258 @@
       }
     }
 
+    function buildThalesSvg(ad, db, ae, ecLabel = 'x') {
+      return `<svg viewBox="0 0 260 155" class="w-full max-w-xs bg-slate-50 border border-slate-200 rounded-xl p-2 mt-2">
+        <polygon points="130,18 30,136 230,136" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <line x1="78" y1="79" x2="182" y2="79" stroke="#059669" stroke-width="2" stroke-dasharray="4,2"/>
+        <circle cx="130" cy="18" r="3" fill="#1e293b"/><text x="130" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">A</text>
+        <circle cx="30" cy="136" r="3" fill="#1e293b"/><text x="20" y="144" font-size="11" font-weight="bold" fill="#0f172a">B</text>
+        <circle cx="230" cy="136" r="3" fill="#1e293b"/><text x="236" y="144" font-size="11" font-weight="bold" fill="#0f172a">C</text>
+        <circle cx="78" cy="79" r="3" fill="#059669"/><text x="64" y="79" font-size="11" font-weight="bold" fill="#059669">D</text>
+        <circle cx="182" cy="79" r="3" fill="#059669"/><text x="188" y="79" font-size="11" font-weight="bold" fill="#059669">E</text>
+        <text x="93" y="50" font-size="10" font-weight="semibold" fill="#1e293b">${ad}</text>
+        <text x="43" y="112" font-size="10" font-semibold" fill="#1e293b">${db}</text>
+        <text x="163" y="50" font-size="10" font-weight="semibold" fill="#1e293b">${ae}</text>
+        <text x="210" y="112" font-size="10" font-weight="bold" fill="#dc2626">${ecLabel}</text>
+      </svg>`;
+    }
+
+    function buildHk1Grade8Exam() {
+      const qs = [];
+
+      // --- PHẦN A: 8 CÂU TRẮC NGHIỆM (0,25đ/câu = 2,0 điểm) ---
+      // Câu 1: Bậc của đơn thức nhiều biến (Chương I)
+      const c1 = randInt(2, 7);
+      const px1 = randInt(2, 4), py1 = randInt(2, 4), pz1 = randInt(1, 3);
+      const deg1 = px1 + py1 + pz1;
+      qs.push({
+        id: 1, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 1 · Chương I: Đơn thức (Biết)',
+        promptHtml: `Bậc của đơn thức $M = ${c1}x^{${px1}}y^{${py1}}z^{${pz1}}$ là:`,
+        options: shuffle([String(deg1), String(px1 * py1), String(deg1 - 1), String(deg1 + 2)]),
+        answer: String(deg1),
+        solutionHtml: `Bậc của đơn thức là tổng số mũ của tất cả các biến: $${px1} + ${py1} + ${pz1} = ${deg1}$.`
+      });
+
+      // Câu 2: Thu gọn / cộng trừ đa thức (Chương I)
+      const a2 = randInt(3, 8), b2 = randInt(2, 6);
+      const sum2 = a2 + b2;
+      const ans2 = `$${sum2}x^2y - xy^2$`;
+      qs.push({
+        id: 2, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 2 · Chương I: Đa thức nhiều biến (Hiểu)',
+        promptHtml: `Tổng của hai đa thức $A = ${a2}x^2y - 3xy^2$ và $B = ${b2}x^2y + 2xy^2$ là:`,
+        options: shuffle([
+          ans2,
+          `$${sum2}x^2y + xy^2$`,
+          `$${a2 - b2}x^2y - xy^2$`,
+          `$${sum2}x^4y^2 - 5xy^2$`
+        ]),
+        answer: ans2,
+        solutionHtml: `$A + B = (${a2} + ${b2})x^2y + (-3 + 2)xy^2 = ${sum2}x^2y - xy^2$.`
+      });
+
+      // Câu 3: Khai triển hằng đẳng thức (Chương II)
+      const k3 = randInt(2, 6);
+      const ans3 = `$x^2 - ${2 * k3}x + ${k3 * k3}$`;
+      qs.push({
+        id: 3, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 3 · Chương II: Hằng đẳng thức (Biết)',
+        promptHtml: `Khai triển hằng đẳng thức $(x - ${k3})^2$ ta được:`,
+        options: shuffle([
+          ans3,
+          `$x^2 - ${k3 * k3}$`,
+          `$x^2 + ${2 * k3}x + ${k3 * k3}$`,
+          `$x^2 - ${k3}x + ${k3 * k3}$`
+        ]),
+        answer: ans3,
+        solutionHtml: `Áp dụng $(A - B)^2 = A^2 - 2AB + B^2$: $(x - ${k3})^2 = x^2 - ${2 * k3}x + ${k3 * k3}$.`
+      });
+
+      // Câu 4: Phân tích đa thức thành nhân tử (Chương II)
+      const k4 = randInt(3, 9);
+      const ans4 = `$(x - ${k4})(x + ${k4})$`;
+      qs.push({
+        id: 4, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 4 · Chương II: Phân tích nhân tử (Hiểu)',
+        promptHtml: `Phân tích đa thức $x^2 - ${k4 * k4}$ thành nhân tử ta được:`,
+        options: shuffle([
+          ans4,
+          `$(x - ${k4})^2$`,
+          `$(x + ${k4})^2$`,
+          `$(x - ${k4 * k4})(x + 1)$`
+        ]),
+        answer: ans4,
+        solutionHtml: `Áp dụng hiệu hai bình phương: $x^2 - ${k4}^2 = (x - ${k4})(x + ${k4})$.`
+      });
+
+      // Câu 5: Dấu hiệu nhận biết tứ giác đặc biệt (Chương III)
+      qs.push({
+        id: 5, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 5 · Chương III: Tứ giác (Biết)',
+        promptHtml: `Khẳng định nào sau đây là <strong>đúng</strong>?`,
+        options: [
+          'Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.',
+          'Hình thang có hai cạnh bên bằng nhau là hình bình hành.',
+          'Hình chữ nhật có hai đường chéo vuông góc là hình thang cân.',
+          'Tứ giác có bốn cạnh bằng nhau là hình vuông.'
+        ],
+        answer: 'Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.',
+        solutionHtml: `Theo dấu hiệu nhận biết hình chữ nhật: Hình bình hành có hai đường chéo bằng nhau (hoặc có 1 góc vuông) là hình chữ nhật.`
+      });
+
+      // Câu 6: Tính góc trong tứ giác (Chương III)
+      const gA = randInt(6, 9) * 10;
+      const gB = randInt(8, 11) * 10;
+      const gC = randInt(7, 10) * 10;
+      const gD = 360 - (gA + gB + gC);
+      qs.push({
+        id: 6, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 6 · Chương III: Tổng các góc của tứ giác (Hiểu)',
+        promptHtml: `Cho tứ giác $ABCD$ có $\\widehat{A} = ${gA}^\\circ$, $\\widehat{B} = ${gB}^\\circ$, $\\widehat{C} = ${gC}^\\circ$. Số đo góc $\\widehat{D}$ bằng:`,
+        options: shuffle([`$${gD}^\\circ$`, `$${gD + 20}^\\circ$`, `$${180 - gA}^\\circ$`, `$${gD - 10}^\\circ$`]),
+        answer: `$${gD}^\\circ$`,
+        solutionHtml: `Tổng 4 góc của một tứ giác bằng $360^\\circ$, nên $\\widehat{D} = 360^\\circ - (${gA}^\\circ + ${gB}^\\circ + ${gC}^\\circ) = ${gD}^\\circ$.`
+      });
+
+      // Câu 7: Định lí Thalès (Chương IV) — Kèm hình SVG
+      const scale7 = randInt(2, 4);
+      const ad7 = scale7 * 2, db7 = scale7 * 3, ae7 = 4;
+      const ec7 = (ae7 * db7) / ad7; // 6
+      qs.push({
+        id: 7, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 7 · Chương IV: Định lí Thalès (Hiểu)',
+        promptHtml: `Cho $\\triangle ABC$ có $DE \\parallel BC$ ($D \\in AB, E \\in AC$) với $AD = ${ad7}\\text{ cm}$, $DB = ${db7}\\text{ cm}$, $AE = ${ae7}\\text{ cm}$ (hình vẽ). Độ dài đoạn thẳng $EC = x$ là:${buildThalesSvg(ad7, db7, ae7, 'x')}`,
+        options: shuffle([`$${ec7}\\text{ cm}$`, `$${ec7 + 2}\\text{ cm}$`, `$${ec7 - 1}\\text{ cm}$`, `$${ec7 * 2}\\text{ cm}$`]),
+        answer: `$${ec7}\\text{ cm}$`,
+        solutionHtml: `Vì $DE \\parallel BC$, theo định lí Thalès: $\\frac{AD}{DB} = \\frac{AE}{EC} \\Rightarrow \\frac{${ad7}}{${db7}} = \\frac{${ae7}}{x} \\Rightarrow x = \\frac{${ae7} \\cdot ${db7}}{${ad7}} = ${ec7}\\text{ cm}$.`
+      });
+
+      // Câu 8: Phân loại dữ liệu (Chương V)
+      qs.push({
+        id: 8, part: 'part1', points: 0.25, type: 'mcq',
+        chapterLabel: 'Câu 8 · Chương V: Dữ liệu và biểu đồ (Biết)',
+        promptHtml: `Dữ liệu nào sau đây là <strong>dữ liệu số (định lượng)</strong>?`,
+        options: [
+          'Chiều cao (tính theo cm) của các bạn học sinh lớp 8A1.',
+          'Tên các môn thể thao yêu thích của học sinh khối 8.',
+          'Xếp loại học lực (Tốt, Khá, Đạt, Chưa đạt) cuối kì I.',
+          'Tên các tỉnh thành vùng Đồng bằng sông Cửu Long.'
+        ],
+        answer: 'Chiều cao (tính theo cm) của các bạn học sinh lớp 8A1.',
+        solutionHtml: `Chiều cao (cm) là số đo bằng số thực/số tự nhiên nên là <strong>dữ liệu số (định lượng)</strong>; các phương án còn lại là dữ liệu phân loại (định tính).`
+      });
+
+      // --- PHẦN B: 6 CÂU TỰ LUẬN (Tổng = 8,0 điểm) ---
+      // Câu 9 (1,5 điểm): Rút gọn & tính giá trị biểu thức đa thức (Chương I-II)
+      const c9a = randInt(2, 5);
+      const x9 = randInt(2, 4);
+      // (x + c9a)^2 - (x - c9a)(x + c9a) = 2*c9a*x + 2*c9a^2
+      const ans9 = 2 * c9a * x9 + 2 * c9a * c9a;
+      qs.push({
+        id: 9, part: 'part4', points: 1.5, type: 'short',
+        chapterLabel: 'Câu 9 (1,5 điểm) · Tự luận: Rút gọn & Tính giá trị biểu thức',
+        promptHtml: `Cho biểu thức $P = (x + ${c9a})^2 - (x - ${c9a})(x + ${c9a})$.<br/>a) Rút gọn biểu thức $P$.<br/>b) Tính giá trị của $P$ tại $x = ${x9}$. (Nhập giá trị của $P$)`,
+        answer: String(ans9),
+        solutionHtml: `a) $P = (x^2 + ${2 * c9a}x + ${c9a * c9a}) - (x^2 - ${c9a * c9a}) = ${2 * c9a}x + ${2 * c9a * c9a}$ (<em>1,0đ</em>).<br/>b) Thay $x = ${x9}$: $P = ${2 * c9a} \\cdot ${x9} + ${2 * c9a * c9a} = ${ans9}$ (<em>0,5đ</em>).`
+      });
+
+      // Câu 10 (1,5 điểm): Phân tích đa thức thành nhân tử (Chương II)
+      const r10a = randInt(2, 4), r10b = randInt(5, 7);
+      // x^2 - (r10a + r10b)x + r10a*r10b = (x - r10a)(x - r10b)
+      const sum10 = r10a + r10b, prod10 = r10a * r10b;
+      const valAt10 = (10 - r10a) * (10 - r10b);
+      qs.push({
+        id: 10, part: 'part4', points: 1.5, type: 'short',
+        chapterLabel: 'Câu 10 (1,5 điểm) · Tự luận: Phân tích đa thức thành nhân tử',
+        promptHtml: `Phân tích các đa thức sau thành nhân tử:<br/>a) $A = 3x^2 - 6x$<br/>b) $B = x^2 - ${sum10}x + ${prod10}$<br/>Tính giá trị của $B$ khi $x = 10$ để kiểm tra kết quả phân tích:`,
+        answer: String(valAt10),
+        solutionHtml: `a) $A = 3x(x - 2)$ (<em>0,5đ</em>).<br/>b) $B = x^2 - ${r10a}x - ${r10b}x + ${prod10} = x(x - ${r10a}) - ${r10b}(x - ${r10a}) = (x - ${r10a})(x - ${r10b})$ (<em>1,0đ</em>).<br/>Kiểm tra tại $x = 10$: $(10 - ${r10a})(10 - ${r10b}) = ${valAt10}$.`
+      });
+
+      // Câu 11 (1,5 điểm): Tìm x (Chương II)
+      const x11 = randInt(2, 6);
+      // (x - x11)^2 = 0 -> x^2 - 2*x11*x + x11^2 = 0 (hay dùng: x(x - x11) - 3(x - x11) = 0, tổng các nghiệm)
+      const k11 = randInt(2, 5);
+      const ans11 = x11 + k11;
+      qs.push({
+        id: 11, part: 'part4', points: 1.5, type: 'short',
+        chapterLabel: 'Câu 11 (1,5 điểm) · Tự luận: Tìm x',
+        promptHtml: `Tìm $x$, biết: $x(x - ${x11}) - ${k11}(x - ${x11}) = 0$.<br/>Nhập <strong>tổng các giá trị</strong> của $x$ tìm được:`,
+        answer: String(ans11),
+        solutionHtml: `Ta có $(x - ${x11})(x - ${k11}) = 0 \\Rightarrow x - ${x11} = 0$ hoặc $x - ${k11} = 0 \\Rightarrow x = ${x11}$ hoặc $x = ${k11}$.<br/>Tổng các nghiệm là $${x11} + ${k11} = ${ans11}$ (<em>Bước đặt nhân tử chung: 0,75đ; Tìm đủ 2 nghiệm: 0,75đ</em>).`
+      });
+
+      // Câu 12 (1,0 điểm): Thống kê & Biểu đồ cột (Chương V)
+      const m7 = 6, m8 = 12, m9 = 14, m10 = 8;
+      const total12 = m7 + m8 + m9 + m10; // 40
+      const table12Html = `<div class="overflow-x-auto my-2">
+        <table class="w-full max-w-md border-collapse border border-slate-300 text-xs text-center bg-white">
+          <thead>
+            <tr class="bg-slate-100 font-bold text-slate-800">
+              <th class="border border-slate-300 px-3 py-1.5 text-left">Điểm thi</th>
+              <th class="border border-slate-300 px-3 py-1.5">7</th>
+              <th class="border border-slate-300 px-3 py-1.5">8</th>
+              <th class="border border-slate-300 px-3 py-1.5">9</th>
+              <th class="border border-slate-300 px-3 py-1.5">10</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-slate-300 px-3 py-1.5 font-semibold text-left">Số học sinh 8A1</td>
+              <td class="border border-slate-300 px-3 py-1.5">${m7}</td>
+              <td class="border border-slate-300 px-3 py-1.5">${m8}</td>
+              <td class="border border-slate-300 px-3 py-1.5">${m9}</td>
+              <td class="border border-slate-300 px-3 py-1.5">${m10}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`;
+      const pctGood = Math.round(((m9 + m10) / total12) * 100); // 55
+      qs.push({
+        id: 12, part: 'part4', points: 1.0, type: 'short',
+        chapterLabel: 'Câu 12 (1,0 điểm) · Tự luận: Thống kê & Biểu đồ (Chương V)',
+        promptHtml: `Bảng thống kê điểm kiểm tra giữa kì I môn Toán của lớp 8A1 (${total12} học sinh):${table12Html}Tính tỉ lệ phần trăm số học sinh đạt từ $9$ điểm trở lên so với cả lớp (chỉ nhập số, không ghi dấu %):`,
+        answer: String(pctGood),
+        solutionHtml: `Số học sinh đạt từ $9$ điểm trở lên: $${m9} + ${m10} = ${m9 + m10}$ (bạn) (<em>0,5đ</em>).<br/>Tỉ lệ phần trăm: $\\frac{${m9 + m10}}{${total12}} \\cdot 100\\% = ${pctGood}\\%$ (<em>0,5đ</em>).${buildBarChartSvg([m7, m8, m9, m10], 'Biểu đồ cột: Điểm kiểm tra Toán 8A1')}`
+      });
+
+      // Câu 13 (2,0 điểm): Hình học tổng hợp (Đường trung bình / Hình chữ nhật) (Chương III-IV)
+      const bc13 = randInt(6, 12) * 2;
+      const mn13 = bc13 / 2;
+      qs.push({
+        id: 13, part: 'part4', points: 2.0, type: 'short',
+        chapterLabel: 'Câu 13 (2,0 điểm) · Tự luận: Hình học (Tứ giác & Đường trung bình)',
+        promptHtml: `Cho $\\triangle ABC$ có $D, E$ lần lượt là trung điểm của $AB$ và $AC$. Biết $BC = ${bc13}\\text{ cm}$.${buildThalesSvg('AD = DB', '', 'AE = EC', 'BC = ' + bc13 + 'cm')}<div class="mt-2">a) Chứng minh tứ giác $BDEC$ là hình thang.<br/>b) Tính độ dài đoạn thẳng $DE$ (đơn vị $\\text{cm}$, chỉ nhập số):</div>`,
+        answer: String(mn13),
+        solutionHtml: `a) Vì $D, E$ là trung điểm của $AB, AC$ nên $DE$ là đường trung bình của $\\triangle ABC \\Rightarrow DE \\parallel BC$. Suy ra tứ giác $BDEC$ là hình thang (<em>1,0đ</em>).<br/>b) Theo tính chất đường trung bình: $DE = \\frac{BC}{2} = \\frac{${bc13}}{2} = ${mn13}\\text{ cm}$ (<em>1,0đ</em>).`
+      });
+
+      // Câu 14 (0,5 điểm): Vận dụng cao (GTNN / Thực tế Thalès)
+      const a14 = randInt(2, 5);
+      const min14 = randInt(3, 12);
+      // A = x^2 - 2*a14*x + (a14^2 + min14)
+      const c14 = a14 * a14 + min14;
+      qs.push({
+        id: 14, part: 'part4', points: 0.5, type: 'short',
+        chapterLabel: 'Câu 14 (0,5 điểm) · Tự luận: Vận dụng cao (GTNN)',
+        promptHtml: `Tìm giá trị nhỏ nhất của biểu thức $Q = x^2 - ${2 * a14}x + ${c14}$:`,
+        answer: String(min14),
+        solutionHtml: `Ta có $Q = (x^2 - ${2 * a14}x + ${a14 * a14}) + ${min14} = (x - ${a14})^2 + ${min14} \\ge ${min14}$ với mọi $x$.<br/>Dấu "$=$" xảy ra khi $x = ${a14}$. Vậy $\\min Q = ${min14}$ (<em>0,5đ</em>).`
+      });
+
+      return qs.map(q => ({ ...q, userAnswer: '', imageBase64: '', imageMime: '', imagePreview: '', aiFeedback: '', aiGrading: false }));
+    }
+
     function generateHk1Exam() {
       hk1State.graded = false;
-      const allQs = buildHk1MatrixExam();
+      const allQs = state.grade === '8' ? buildHk1Grade8Exam() : buildHk1MatrixExam();
       hk1State.questions = hk1State.topic === 'all'
         ? allQs
         : allQs.filter(q => q.part === hk1State.topic);
+      const modeLabel = state.grade === '8' ? 'Toán 8 HKI (2đ TN – 8đ TL)' : 'chuẩn Ma trận THCS Lê Anh Xuân';
       document.getElementById('hk1-summary-text').innerHTML =
-        `Đang hiển thị <strong>${hk1State.questions.length} câu</strong> theo chuẩn Ma trận THCS Lê Anh Xuân. Hoàn thành và bấm <strong>Chấm điểm bài thi</strong>.`;
+        `Đang hiển thị <strong>${hk1State.questions.length} câu</strong> theo đề ${modeLabel}. Hoàn thành và bấm <strong>Chấm điểm bài thi</strong>.`;
       renderHk1Questions();
     }
 
@@ -2543,7 +3000,8 @@
       renderGlossary();
       initChatbotWelcome();
       generatePracticeSet();
-      generateHk1Exam();
+      const savedGrade = state.student && (state.student.className.match(/^(6|7|8|9)/) || [])[1];
+      setGrade(savedGrade || state.grade || '6', true);
       setView('practice');
       renderMath(document.body);
       if (!state.student) {
