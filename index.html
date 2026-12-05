@@ -141,6 +141,10 @@
           <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
           <span>4. Thống kê &amp; In phiếu</span>
         </button>
+        <a href="chinh-phuc-kien-thuc-cuoi-ki-1.html" target="_blank" rel="noopener" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition text-left">
+          <i data-lucide="gamepad-2" class="w-4 h-4 shrink-0"></i>
+          <span>5. Trò chơi: Chinh phục Cuối kì I</span>
+        </a>
       </div>
 
       <!-- HỆ THỐNG -->
@@ -791,6 +795,11 @@
       if (savedStats) state.stats = { ...state.stats, ...JSON.parse(savedStats) };
     } catch (e) {}
 
+    function getStudentCode(s) {
+      if (!s || !s.className) return '';
+      return `${String(s.className).replace(/[^A-Z0-9]/gi, '').toUpperCase()}-${String(s.stt || '').padStart(2, '0')}`;
+    }
+
     function updateStudentUI() {
       const pill = document.getElementById('header-student-pill');
       const pillText = document.getElementById('header-student-text');
@@ -800,12 +809,13 @@
 
       if (state.student && state.student.name) {
         const s = state.student;
+        const code = getStudentCode(s);
         pill.classList.remove('hidden');
         pill.classList.add('inline-flex');
-        pillText.textContent = `${s.name} • ${s.className} • STT ${s.stt}`;
+        pillText.textContent = `${s.name} • ${s.className} • Mã HS: ${code}`;
         kpiName.textContent = s.name;
-        kpiMeta.textContent = `Lớp ${s.className} • STT ${s.stt}`;
-        if (printInfo) printInfo.textContent = `Học sinh: ${s.name} — Lớp: ${s.className} — STT: ${s.stt}`;
+        kpiMeta.textContent = `Lớp ${s.className} • STT ${s.stt} • Mã HS: ${code}`;
+        if (printInfo) printInfo.textContent = `Mã HS: ${code} — Lớp: ${s.className} — STT: ${s.stt}`;
       } else {
         pill.classList.add('hidden');
         pill.classList.remove('inline-flex');
@@ -1661,12 +1671,15 @@
       const url = state.proxyUrl || DEFAULT_PROXY_URL;
       if (!url) return;
       try {
+        const st = state.student || { name: 'Ẩn danh', className: state.grade || '', stt: '' };
+        const code = getStudentCode(st);
+        const stPayload = { ...st, name: code ? `${st.name} [${code}]` : st.name };
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'log_result',
-            student: state.student || { name: 'Ẩn danh', className: state.grade || '', stt: '' },
+            student: stPayload,
             grade: state.grade,
             ...payload
           })
